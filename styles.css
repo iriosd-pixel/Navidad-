@@ -21,7 +21,9 @@
 @media(max-width:620px){.gift-art-wrap.personal-photo{height:340px;min-height:340px}.gift-art-wrap.personal-photo img{inset:22px;width:calc(100% - 44px);height:calc(100% - 44px)}.gift-art-wrap.personal-photo::after{font-size:12px;letter-spacing:7px}.gift-art-wrap.personal-photo .photo-number{bottom:40px;left:28px}}
 
 body.christmas-locked{overflow:hidden}
-body.christmas-locked>.topbar,body.christmas-locked>.music-panel,body.christmas-locked>main,body.christmas-locked>.chapter-nav,body.christmas-locked>.gift-dialog,body.christmas-locked>#confetti,body.christmas-locked>#toast{display:none!important}
+body.christmas-locked>.topbar{z-index:110}
+body.christmas-locked>.music-panel{z-index:120}
+body.christmas-locked>main,body.christmas-locked>.chapter-nav,body.christmas-locked>.gift-dialog,body.christmas-locked>#confetti,body.christmas-locked>#toast{display:none!important}
 .christmas-gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;min-height:100svh;padding:100px 24px 80px;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 45%,#173a393d,transparent 58%),linear-gradient(180deg,#050c14e8,#07151be8)}
 .gate-content{position:relative;z-index:2;width:min(760px,100%);margin:auto}
 .gate-eyebrow{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:25px}
