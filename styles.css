@@ -125,3 +125,45 @@ html{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){.gate-snowflake.interactive.sparkle::after{animation:none!important;opacity:.9;transform:translate(-50%,-50%) scale(1)}.floating-phrase,.interaction-sparkle{animation:none!important;opacity:1;transform:translate(-50%,-50%)}}
 .reduced-motion .gate-snowflake.interactive.sparkle::after{animation:none!important;opacity:1;transform:translate(-50%,-50%) scale(1)}
 .reduced-motion .floating-phrase,.reduced-motion .interaction-sparkle{animation:none!important;opacity:1;transform:translate(-50%,-50%)}
+/* Juegos de espera, recuerdos y postales. El contador mantiene su diseño original. */
+body{overflow-x:hidden}
+.gate-play{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px;max-width:660px;margin:18px auto 0;position:relative;z-index:12}
+.gate-play .pill{min-height:44px;padding:10px 14px;background:#132d2ac9;border-color:#e3c98c77}
+#touchCounter{color:#f5d99e;font:12px Georgia,serif;white-space:nowrap;padding:10px 8px}
+.countdown-gift,.gate-snowflake.interactive,.tree-interactive-snowflake{min-width:44px;min-height:44px;display:grid;place-items:center}
+.fireworks-again{display:block;margin:0 0 12px;min-height:44px;background:#102b2ac4}
+.fireworks-again[hidden],.floating-memories[hidden]{display:none!important}
+#fireworksCanvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:100;pointer-events:none;display:none}
+.extra-dialog,.album-dialog{position:fixed;inset:50% auto auto 50%;margin:0;transform:translate(-50%,-50%);color:#f9f2df;border:1px solid #d9b779;border-radius:16px;background:linear-gradient(155deg,#15382f,#081823 75%);box-shadow:0 28px 95px #000b;max-height:90svh;overflow:auto}
+.extra-dialog{width:min(510px,calc(100% - 28px));padding:36px 28px;text-align:center}
+.extra-dialog::backdrop,.album-dialog::backdrop{background:#030b13e8;backdrop-filter:blur(8px)}
+.extra-dialog h2{font-size:clamp(27px,5vw,38px);line-height:1.2;margin:12px 28px 15px;color:#f7dca9}
+.extra-dialog p{font-size:15px;line-height:1.7;color:#e2e8df}
+.extra-dialog label{display:block;font-size:13px;margin:20px auto 8px}
+.extra-dialog textarea{width:100%;min-height:140px;box-sizing:border-box;padding:15px;border:1px solid #d9bd8766;border-radius:8px;background:#071c20;color:#fff;font:16px/1.5 sans-serif;resize:vertical}
+.extra-dialog .gold-button,.extra-dialog .outline-button{min-height:44px;margin-top:16px}
+.puzzle-board{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:min(330px,82vw);aspect-ratio:1;margin:17px auto;padding:6px;border:2px solid #d9bd87;border-radius:10px;background:#0b171c}
+.puzzle-board button{width:100%;height:100%;min-width:0;min-height:0;border:1px solid #f4e2bd;border-radius:5px;cursor:pointer}
+.puzzle-tile{background-image:url('assets/regalo-01.svg');background-size:300% 300%;background-repeat:no-repeat}
+.puzzle-empty{background:#1b3936;border-style:dashed!important;cursor:default!important}
+.floating-memories{position:absolute;inset:0;z-index:5;pointer-events:none}
+.memory-bubble{position:absolute;width:clamp(54px,6vw,82px);height:clamp(54px,6vw,82px);padding:4px;border:3px solid #f7e7c3;border-radius:50%;background:#214a43;box-shadow:0 8px 22px #0009,0 0 19px #f6dc9b66;overflow:hidden;pointer-events:auto;cursor:pointer;animation:memoryFloat 5s ease-in-out infinite alternate;animation-delay:var(--delay)}
+.memory-bubble img{width:100%;height:100%;object-fit:contain;border-radius:50%;background:#233f3d}
+@keyframes memoryFloat{to{transform:translateY(-14px)}}
+.tree-options .pill,.favorite-toggle,.outline-button,.text-button,.chapter-nav button,.music-panel button,.music-panel select,.music-panel input[type=range],.dialog-close,.album-actions button{min-height:44px}
+.tree-gift-item .favorite-toggle{width:44px;height:44px;top:-26px;right:-17px}
+.music-panel{max-height:min(75svh,640px);overflow:auto;z-index:120}
+.album-dialog{width:min(1080px,calc(100% - 24px));padding:0;display:none;grid-template-columns:52% 48%;min-height:min(640px,86svh)}
+.album-dialog[open]{display:grid}
+.album-photo{background:#142d31;display:grid;place-items:center;min-height:400px;padding:24px;box-sizing:border-box}
+.album-photo img{max-width:100%;max-height:70svh;width:auto;height:auto;object-fit:contain;border:9px solid #f6edda;box-shadow:0 9px 35px #0008}
+.album-copy{padding:64px 30px 30px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.album-copy #albumCount{font-size:11px;letter-spacing:3px;color:#e5c383}
+.album-copy h2{font-size:clamp(29px,4vw,50px);line-height:1.1;margin:14px 0 24px;color:#f8e4bd}
+.album-copy #albumMessage{font-size:15px;line-height:1.85;color:#d5e0dc}
+.album-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:25px}
+.album-actions button{padding:10px 13px}
+.final-actions{flex-wrap:wrap;justify-content:center;max-width:900px}
+@media(max-width:620px){.gate-play{max-width:340px;margin-top:12px}.gate-play .pill{font-size:10px}.extra-dialog{padding:32px 16px 22px}.album-dialog[open]{display:flex;flex-direction:column;max-height:92svh}.album-photo{min-height:0;height:42svh;padding:18px;flex-shrink:0}.album-photo img{max-height:38svh;border-width:6px}.album-copy{padding:14px 18px 22px;min-height:0;overflow:auto}.album-copy h2{font-size:29px;margin:8px 0}.album-copy #albumMessage{font-size:12px;line-height:1.55}.album-actions{gap:5px;margin-top:12px}.album-actions button{font-size:10px;flex:1}.memory-bubble{width:54px;height:54px}.music-panel{top:76px;right:8px;left:8px;width:auto;max-height:65svh}.final-actions{flex-direction:column;align-items:stretch;width:min(340px,100%)}.final-actions button{width:100%}.tree-gift-item .favorite-toggle{width:44px;height:44px;top:-28px;right:-14px}}
+@media(prefers-reduced-motion:reduce){.memory-bubble{animation:none}.album-dialog[open],.extra-dialog[open]{animation:none}}
+.reduced-motion .memory-bubble{animation:none}

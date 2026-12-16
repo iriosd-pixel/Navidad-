@@ -214,6 +214,54 @@ window.NAVIDAD = {
         "audios/navidad-10.m4a",
         "audios/navidad-11.m4a"
       ]
+    },
+    {
+      "name": "All I Want for Christmas Is You · Mariah Carey",
+      "src": "audios/mariah-navidad.mp3"
+    },
+    {
+      "name": "Dulce Navidad · Villancico",
+      "src": "audios/dulce-navidad.mp3"
+    },
+    {
+      "name": "Villancicos para nuestra noche · 1 hora",
+      "segments": [
+        "audios/coleccion-00.m4a",
+        "audios/coleccion-01.m4a",
+        "audios/coleccion-02.m4a",
+        "audios/coleccion-03.m4a",
+        "audios/coleccion-04.m4a",
+        "audios/coleccion-05.m4a",
+        "audios/coleccion-06.m4a",
+        "audios/coleccion-07.m4a",
+        "audios/coleccion-08.m4a",
+        "audios/coleccion-09.m4a",
+        "audios/coleccion-10.m4a",
+        "audios/coleccion-11.m4a",
+        "audios/coleccion-12.m4a"
+      ]
     }
-  ]
+  ],
+  "touchMilestones": {
+    "10": "Diez destellos, y aún me faltan palabras para decir cuánto iluminas mi vida.",
+    "20": "Veinte pequeños instantes para recordarte que mi felicidad también tiene tu nombre.",
+    "30": "Treinta estrellas reunidas; ninguna brilla tanto como la alegría de compartir esta Navidad contigo."
+  },
+  "oracleWishes": [
+    "Hoy el universo te debe una sonrisa inesperada.",
+    "Que una luz pequeña te recuerde lo mucho que vales.",
+    "Deseo que encuentres calma y ternura en cada paso.",
+    "Hay magia en los días sencillos cuando pienso en ti."
+  ],
+  "puzzleMessage": "Armaste esta pequeña pista: cada pieza nos acerca a una Navidad inolvidable.",
+  "milestoneMessages": {
+    "5": "Cinco recuerdos; apenas empieza nuestra magia.",
+    "10": "Diez regalos, diez razones para sonreír contigo.",
+    "15": "Quince luces encendidas por nuestra historia."
+  },
+  "voucher": {
+    "title": "Vale por una Navidad contigo",
+    "detail": "Un abrazo largo, una tarde juntos y todos los recuerdos que todavía nos esperan.",
+    "signature": "Con todo mi amor ♡"
+  }
 };

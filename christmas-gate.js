@@ -47,6 +47,7 @@
     floatingPhrase.style.top = `${y}px`;
     interactionEffects.append(sparkle, floatingPhrase);
     window.NAVIDAD_MUSIC?.chime();
+    window.dispatchEvent(new CustomEvent('navidad:gate-touch'));
     source.classList.remove('sparkle');
     void source.offsetWidth;
     source.classList.add('sparkle');
@@ -171,6 +172,8 @@
     window.clearInterval(countdownTimer);
     window.clearInterval(phraseTimer);
     window.NAVIDAD_GATE.locked = false;
+    window.NAVIDAD_GATE.justUnlocked = true;
+    window.dispatchEvent(new CustomEvent('navidad:unlocked'));
     document.body.classList.remove('christmas-locked');
     gate.hidden = true;
     if (window.location.hash !== '#inicio') {
