@@ -6,6 +6,8 @@
   const releaseAt = Date.parse(config.unlockAt);
   const phrase = document.getElementById('countdownPhrase');
   const countdownMessages = Array.isArray(config.countdownMessages) ? config.countdownMessages : [];
+  const dailyWish = document.getElementById('gateDailyWish');
+  const dailyWishes = Array.isArray(config.dailyWishes) ? config.dailyWishes : [];
   const starsField = document.getElementById('gateStars');
   const snowField = document.getElementById('gateSnow');
   const treesField = document.getElementById('gateTrees');
@@ -19,7 +21,7 @@
   };
   const giftField = document.querySelector('.countdown-gifts');
 
-  if (!gate || !phrase || Object.values(fields).some(field => !field) || !giftField || !starsField || !snowField || !treesField) {
+  if (!gate || !phrase || !dailyWish || Object.values(fields).some(field => !field) || !giftField || !starsField || !snowField || !treesField) {
     throw new Error('No se pudo inicializar la portada navideña: faltan elementos requeridos.');
   }
 
@@ -72,14 +74,57 @@
 
   function addFallingGifts() {
     for (let i = 0; i < 14; i++) {
-      const gift = document.createElement('span');
+      const gift = document.createElement('button');
+      gift.type = 'button';
       gift.className = 'countdown-gift';
       gift.textContent = '🎁';
+      gift.setAttribute('aria-label', 'Tocar el regalo para ver un destello');
       gift.style.left = `${(i * 37 + 8) % 96}%`;
       gift.style.setProperty('--gift-duration', `${13 + (i % 5) * 2}s`);
       gift.style.setProperty('--gift-delay', `${-i * 1.8}s`);
       gift.style.setProperty('--gift-size', `${18 + (i % 4) * 7}px`);
+      gift.addEventListener('click', () => {
+        gift.classList.remove('sparkle');
+        void gift.offsetWidth;
+        gift.classList.add('sparkle');
+        window.clearTimeout(gift.sparkleTimer);
+        gift.sparkleTimer = window.setTimeout(() => gift.classList.remove('sparkle'), 750);
+      });
       giftField.append(gift);
+    }
+  }
+
+  function showDailyWish() {
+    if (!dailyWishes.length) return;
+    const ecuadorDay = new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    const dayNumber = Math.floor(Date.parse(`${ecuadorDay}T00:00:00Z`) / 86400000);
+    dailyWish.textContent = dailyWishes[((dayNumber % dailyWishes.length) + dailyWishes.length) % dailyWishes.length];
+  }
+
+  function preloadUpcomingImages() {
+    if (navigator.connection && navigator.connection.saveData) return;
+    const images = [
+      ...(config.path || []).slice(1, 5).map(gift => gift.image),
+      ...(config.gifts || []).slice(0, 2).map(gift => gift.image)
+    ].filter((src, index, sources) => src && sources.indexOf(src) === index);
+    let index = 0;
+
+    function loadNext() {
+      if (index >= images.length) return;
+      const image = new Image();
+      image.decoding = 'async';
+      if ('fetchPriority' in image) image.fetchPriority = 'low';
+      image.onload = image.onerror = () => {
+        index++;
+        window.setTimeout(loadNext, 180);
+      };
+      image.src = images[index];
+    }
+
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(loadNext, { timeout: 3500 });
+    } else {
+      window.setTimeout(loadNext, 1800);
     }
   }
 
@@ -136,5 +181,7 @@
 
   updateCountdown();
   rotatePhrase();
+  showDailyWish();
+  preloadUpcomingImages();
   countdownTimer = window.setInterval(updateCountdown, 1000);
 })();

@@ -57,7 +57,13 @@ body.christmas-locked>main,body.christmas-locked>.chapter-nav,body.christmas-loc
 .gate-tree:after{content:"🎁";position:absolute;bottom:-3px;left:50%;font-size:clamp(15px,2vw,24px);transform:translateX(-50%);filter:drop-shadow(0 2px 3px #0008)}
 .gate-content{z-index:4}
 .countdown-gifts{z-index:2}
-.countdown-gift{position:absolute;top:-60px;display:block;font-size:var(--gift-size);opacity:.76;filter:drop-shadow(0 5px 12px #0008);animation:countdownGiftFall var(--gift-duration) linear var(--gift-delay) infinite}
+.countdown-gift{position:absolute;top:-60px;display:block;padding:5px;border:0;background:transparent;pointer-events:auto;cursor:pointer;font-size:var(--gift-size);opacity:.76;filter:drop-shadow(0 5px 12px #0008);animation:countdownGiftFall var(--gift-duration) linear var(--gift-delay) infinite}
+.countdown-gift:after{content:"✧";position:absolute;inset:50% auto auto 50%;color:#fff1c8;font-size:1.55em;opacity:0;transform:translate(-50%,-50%) scale(.25);text-shadow:0 0 15px #f4d28a;pointer-events:none}
+.countdown-gift.sparkle:after{animation:countdownSparkle .7s ease-out both}
+.gate-daily-wish{max-width:560px;margin:17px auto 0;color:#c5d3d0;font:italic 13px/1.6 var(--serif)}
+.gate-daily-wish span:first-child{display:block;margin-bottom:4px;color:#d9bd80;font:9px/1.4 Arial,Helvetica,sans-serif;letter-spacing:2px}
+.gate-date{color:#d1bf91}
+@keyframes countdownSparkle{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}35%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.7)}}
 @keyframes countdownGiftFall{from{transform:translate3d(0,-5vh,0) rotate(-18deg)}to{transform:translate3d(28px,112vh,0) rotate(28deg)}}
 @keyframes gateGlow{from{opacity:.55;transform:scale(.94)}to{opacity:1;transform:scale(1.05)}}
 @keyframes starTwinkle{from{opacity:.25;scale:.7}to{opacity:1;scale:1.5}}
@@ -68,3 +74,38 @@ body.christmas-locked>main,body.christmas-locked>.chapter-nav,body.christmas-loc
 @media(max-height:650px){.christmas-gate{padding-top:35px;padding-bottom:35px}.gate-eyebrow{margin-bottom:12px}.gate-star{font-size:40px}.christmas-gate h1{font-size:clamp(38px,5vw,58px);margin:12px 0}.countdown{margin:22px auto 17px}.gate-date{margin-top:18px}}
 @media(prefers-reduced-motion:reduce){.gate-star,.countdown-gift,.gate-star-dot,.gate-snowflake,.gate-shooting-stars span,.gate-tree{animation:none}.countdown-gift{top:12%;opacity:.25}.gate-tree{transform:scaleY(1);opacity:1}}
 .reduced-motion .tree-scene.assembled .tree-gifts .present{opacity:0;animation:land .01ms var(--delay) both!important}
+.countdown-gift:focus-visible{outline:2px solid var(--gold);outline-offset:5px;border-radius:8px}
+.reduced-motion .countdown-gift.sparkle:after{animation:none!important;opacity:1;transform:translate(-50%,-50%) scale(1)}
+.tree-gift-item{position:relative;display:grid;justify-items:center;align-items:end;min-width:0}
+.tree-gift-item:nth-child(3n) .present{transform:scale(.85)}
+.tree-gift-item .favorite-toggle{position:absolute;z-index:7;top:-18px;right:-8px;width:29px;height:29px;padding:0;border:1px solid #edcf9166;border-radius:50%;background:#10231eea;color:#f4d28e;font:22px/1 Georgia,serif;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.tree-scene.assembled .tree-gift-item .favorite-toggle{opacity:1;pointer-events:auto}
+.tree-gift-item .favorite-toggle:hover{transform:scale(1.12);background:#294239}
+.tree-gift-item.is-favorite .favorite-toggle{color:#ffb6b0;text-shadow:0 0 10px #ff8e9c88}
+.tree-gifts.favorites-only .tree-gift-item:not(.is-favorite){display:none}
+.christmas-complete #treeCanvas{filter:drop-shadow(0 0 20px #f4d18488)}
+.christmas-complete .tree-ground{box-shadow:0 0 95px #f4d18444,0 -15px 60px #c1e4df16}
+.christmas-complete .gifts-heading{color:#ffe3a2;text-shadow:0 0 22px #ffd977aa}
+.history-dialog,.secret-gift-dialog{position:fixed;inset:50% auto auto 50%;margin:0;transform:translate(-50%,-50%);width:min(720px,calc(100% - 32px));max-height:min(86svh,780px);overflow:auto;padding:38px;border:1px solid #eed6a555;border-radius:10px;background:radial-gradient(ellipse at 50% 0,#294638,#0c1b22 70%);color:var(--cream);box-shadow:0 20px 100px #000b}
+.history-dialog[open],.secret-gift-dialog[open]{animation:shootingReveal .45s cubic-bezier(.17,.8,.3,1)}
+.history-dialog::backdrop,.secret-gift-dialog::backdrop{background:#01070cdd;backdrop-filter:blur(9px)}
+.history-dialog h2,.secret-gift-dialog h2{max-width:560px;margin:6px 0 25px;font-size:clamp(30px,5vw,45px);line-height:1.15;color:var(--cream)}
+.history-columns{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin:20px 0 28px}
+.history-columns section{min-width:0}
+.history-columns h3{margin:0 0 10px;color:var(--gold);font-size:21px}
+.history-columns h3 span{font:10px Arial,sans-serif;color:#9eb0ad}
+.history-columns ol{max-height:34svh;overflow:auto;margin:0;padding:0 0 0 23px;color:#c5d1ce;font-size:12px;line-height:1.7}
+.history-columns li{padding:4px 0 4px 5px}
+.history-empty{color:#8fa3a2;font-size:12px;line-height:1.7}
+.history-dialog>.outline-button{display:block;margin-left:auto}
+.secret-gift-dialog{width:min(560px,calc(100% - 32px));padding:56px 38px 42px;text-align:center}
+.secret-gift-dialog .eyebrow{font-size:9px;letter-spacing:2px}
+.secret-gift-dialog h2{margin:13px auto 18px}
+.secret-gift-dialog>p:not(.eyebrow){color:#c3d0cd;font-size:14px;line-height:1.85;white-space:pre-line}
+.secret-gift-star{margin-bottom:13px;color:var(--gold);font:62px/1 var(--serif);text-shadow:0 0 30px #f2d18a99}
+.secret-gift-dialog .gold-button{margin-top:12px}
+#finalTitle[tabindex="-1"]:focus{outline:none}
+@media(max-width:620px){.gate-daily-wish{max-width:330px;font-size:12px}.gate-date{max-width:340px;margin-left:auto;margin-right:auto;font-size:7px;letter-spacing:1px}.tree-gift-item .favorite-toggle{top:-15px;right:-6px;width:26px;height:26px;font-size:20px}.history-dialog,.secret-gift-dialog{padding:34px 22px 24px}.history-dialog h2,.secret-gift-dialog h2{font-size:32px}.history-columns{grid-template-columns:1fr;gap:17px}.history-columns ol{max-height:22svh}.history-dialog>.outline-button{width:100%}.secret-gift-dialog>p:not(.eyebrow){font-size:12px;line-height:1.7}}
+@media(prefers-reduced-motion:reduce){.countdown-gift.sparkle:after{animation:none!important;opacity:.9;transform:translate(-50%,-50%) scale(1)}}
+@media(max-width:620px){.christmas-gate{padding:72px 16px 60px}.gate-content{transform:translateY(-22px)}.gate-eyebrow{margin-bottom:10px}.gate-star{font-size:38px}.christmas-gate h1{max-width:520px;font-size:clamp(36px,8.4vw,50px);line-height:1.04;margin:10px auto}.gate-lead{font-size:12px;line-height:1.65}.countdown{margin:22px auto 16px}.countdown-unit{gap:5px}.gate-phrase{max-width:370px;min-height:0;font-size:14px}.gate-daily-wish{margin-top:9px;font-size:11px}.gate-date{margin-top:11px}.gate-trees{height:16%}}
+html{overflow-x:hidden}

@@ -16,6 +16,20 @@ window.NAVIDAD = {
     "La Navidad es más bonita cuando puedo compartirla contigo.",
     "Falta poquito para abrir un camino hecho de recuerdos y amor."
   ],
+  "dailyWishes": [
+    "Que hoy encuentres un motivo pequeño para sonreír.",
+    "Ojalá esta noche te regale un descanso lleno de calma.",
+    "Que nunca te falte alguien que te recuerde cuánto vales.",
+    "Deseo que algo bonito te sorprenda en el momento menos esperado.",
+    "Que tus sueños encuentren siempre un camino hacia la luz.",
+    "Hoy también mereces todo el cariño que das a los demás.",
+    "Ojalá guardes un ratito para aquello que te hace feliz.",
+    "Que la ternura te acompañe incluso en los días más ocupados."
+  ],
+  "secretGift": {
+    "title": "Mi regalo número 21",
+    "message": "Si llegaste hasta aquí, ya descubriste cada recuerdo que preparé para ti. Mi sorpresa secreta es esta: entre todos los regalos, el más bonito sigue siendo poder compartir mi vida contigo. Gracias por llegar hasta el final. Te amo."
+  },
   "signature": "Con todo mi amor, para ti ♡",
   "finalTitle": "Mi Navidad más bonita es contigo.",
   "finalMessage": "Que la vida nos regale muchos momentos para seguir eligiéndonos. Hoy, entre todas estas estrellas, mi deseo sigue siendo el mismo: verte feliz y compartir contigo todo este amor. Te amo. Feliz Navidad.",
