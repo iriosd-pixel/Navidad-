@@ -158,5 +158,23 @@ window.NAVIDAD = {
       "alt": "Otro recuerdo de nosotros dos"
     }
   ],
-  "audioTracks": []
+  "audioTracks": [
+    {
+      "name": "Rudolph y canciones de Navidad · 1 hora",
+      "segments": [
+        "audios/navidad-00.m4a",
+        "audios/navidad-01.m4a",
+        "audios/navidad-02.m4a",
+        "audios/navidad-03.m4a",
+        "audios/navidad-04.m4a",
+        "audios/navidad-05.m4a",
+        "audios/navidad-06.m4a",
+        "audios/navidad-07.m4a",
+        "audios/navidad-08.m4a",
+        "audios/navidad-09.m4a",
+        "audios/navidad-10.m4a",
+        "audios/navidad-11.m4a"
+      ]
+    }
+  ]
 };
