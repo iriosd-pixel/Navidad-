@@ -40,8 +40,8 @@ window.NAVIDAD = {
     {
       "title": "Mi lugar favorito",
       "message": "No es una ciudad ni un rincón del mundo. Mi lugar favorito es ese instante en el que estoy contigo y todo lo demás puede esperar. Te amo, y qué bonito es poder decírtelo.",
-      "image": "assets/regalo-01.svg",
-      "alt": "Una cabaña iluminada en la nieve"
+      "image": "assets/foto-01.webp",
+      "alt": "Una foto de nosotros juntos"
     },
     {
       "title": "Tu sonrisa, mi Navidad",
@@ -100,8 +100,8 @@ window.NAVIDAD = {
     {
       "title": "Mi mejor regalo",
       "message": "Podría llenar este árbol de regalos y aun así ninguno se parecería a la alegría que me das tú. Tenerte en mi vida es algo que agradezco de corazón.",
-      "image": "assets/regalo-11.svg",
-      "alt": "Una cabaña iluminada en la nieve"
+      "image": "assets/foto-11.webp",
+      "alt": "Un beso lleno de cariño"
     },
     {
       "title": "Que nunca te falte alegría",
@@ -154,8 +154,8 @@ window.NAVIDAD = {
     {
       "title": "Te elijo a ti",
       "message": "Al final de este camino, después de todas las luces y todos los regalos, queda lo más importante: tú. Te elijo con cariño, con ilusión y con todo este amor que siento. Feliz Navidad, mi amor.",
-      "image": "assets/regalo-20.svg",
-      "alt": "Dos personas contemplando montañas nevadas"
+      "image": "assets/foto-20.webp",
+      "alt": "Otro recuerdo de nosotros dos"
     }
   ],
   "audioTracks": []

@@ -11,3 +11,11 @@
 /* Final layout refinements from desktop and mobile review. */
 .arrow-icon{display:inline-block;width:13px;height:13px;border-top:1px solid currentColor;border-right:1px solid currentColor;position:relative}.arrow-icon:after{content:'';position:absolute;width:17px;height:1px;background:currentColor;right:-2px;top:5px;transform:rotate(-45deg)}.photo-number{background:#082029c9;padding:7px 10px;border-radius:3px;bottom:20px;left:16px;font-size:8px}.path-hint{bottom:86px}.gift-helper{top:98%;font-size:9px}#treeCanvas{touch-action:pan-y}
 @media(max-width:620px){.tree-scene{min-height:1120px}.tree-copy{min-height:235px}.tree-copy h2{font-size:40px;line-height:1.12}.gift-progress{top:153px}.tree-stage{top:350px}.gift-helper{top:104%}.tree-scene:has(.final-unlock:not([hidden])){min-height:1200px}.path-hint{bottom:95px}.tree-copy .rotate-tip{max-width:165px}.tree-options{margin-top:16px}}
+
+/* Fotografías personales: marco de recuerdo navideño sin recortar los rostros. */
+.gift-art-wrap.personal-photo{min-height:480px;background:radial-gradient(circle at 50% 25%,#36534a,#10252b 62%,#06141c);isolation:isolate;overflow:hidden}
+.gift-art-wrap.personal-photo::before{content:"";position:absolute;z-index:2;inset:11px;border:2px solid #e7c880;border-radius:12px;box-shadow:inset 0 0 0 5px #142d2b,inset 0 0 0 7px #b38b56,0 0 25px #e9d28b55;pointer-events:none}
+.gift-art-wrap.personal-photo::after{content:"✦  ❄  ✧  ❄  ✦";position:absolute;z-index:3;bottom:14px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#fff2ca;font-size:17px;letter-spacing:12px;text-shadow:0 2px 8px #0a171d;pointer-events:none}
+.gift-art-wrap.personal-photo img{inset:25px;width:calc(100% - 50px);height:calc(100% - 50px);object-fit:contain;object-position:center;filter:saturate(1.08) contrast(1.03);border-radius:6px;box-shadow:0 6px 30px #0008}
+.gift-art-wrap.personal-photo .photo-number{z-index:3;bottom:48px;left:38px;padding:5px 9px;background:#09231fbb;border:1px solid #e8ce8a77;border-radius:3px}
+@media(max-width:620px){.gift-art-wrap.personal-photo{height:340px;min-height:340px}.gift-art-wrap.personal-photo img{inset:22px;width:calc(100% - 44px);height:calc(100% - 44px)}.gift-art-wrap.personal-photo::after{font-size:12px;letter-spacing:7px}.gift-art-wrap.personal-photo .photo-number{bottom:40px;left:28px}}
