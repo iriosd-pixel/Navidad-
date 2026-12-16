@@ -1,4 +1,4 @@
-/* PERSONALIZA AQUÍ: títulos, mensajes, imágenes y audios. También puedes usar personalizar.html. */
+/* PERSONALIZA AQUÍ: títulos, mensajes, imágenes y audios. */
 window.NAVIDAD = {
   "recipient": "mi amor",
   "signature": "Con todo mi amor, para ti ♡",
@@ -46,56 +46,56 @@ window.NAVIDAD = {
     {
       "title": "Tu sonrisa, mi Navidad",
       "message": "Si pudiera guardar un sonido en una cajita, sería tu risa. La abriría en los días grises para recordar que la felicidad también tiene tu voz.",
-      "image": "assets/regalo-02.svg",
-      "alt": "Un corazón dibujado entre las estrellas"
+      "image": "assets/foto-02.webp",
+      "alt": "Recuerdo nuestro en el regalo 2"
     },
     {
       "title": "Un abrazo pendiente",
       "message": "Dentro de este regalo hay un abrazo de esos que duran un poquito más. Uno que te diga, sin palabras: aquí estoy, te quiero y me hace feliz tenerte en mi vida.",
-      "image": "assets/regalo-03.svg",
-      "alt": "Un árbol dentro de una bola de nieve"
+      "image": "assets/foto-03.webp",
+      "alt": "Nuestras manos tomadas, un recuerdo especial"
     },
     {
       "title": "La suerte de encontrarte",
       "message": "Entre tantas personas y tantos caminos, la vida me permitió conocerte. Y desde entonces hay una parte de mi alegría que lleva tu nombre.",
-      "image": "assets/regalo-04.svg",
-      "alt": "Dos guantes y un corazón de invierno"
+      "image": "assets/foto-04.webp",
+      "alt": "Recuerdo nuestro en el regalo 4"
     },
     {
       "title": "Nuestra pequeña aventura",
       "message": "Quiero compartir contigo los días especiales y los días normales: una caminata, una canción, una conversación sin prisa. Porque contigo lo cotidiano también se vuelve extraordinario.",
-      "image": "assets/regalo-05.svg",
-      "alt": "Dos personas contemplando montañas nevadas"
+      "image": "assets/foto-05.webp",
+      "alt": "Recuerdo nuestro en el regalo 5"
     },
     {
       "title": "Eres mi calma",
       "message": "Cuando el mundo va demasiado rápido, pensar en ti me devuelve la calma. Ojalá mi amor también sea para ti un lugar donde puedas descansar y sentirte querida.",
-      "image": "assets/regalo-06.svg",
-      "alt": "Una cabaña iluminada en la nieve"
+      "image": "assets/foto-06.webp",
+      "alt": "Recuerdo nuestro en el regalo 6"
     },
     {
       "title": "Todo lo bonito",
       "message": "Me gusta tu forma de mirar, tu forma de reír y esa manera tan tuya de iluminar lo que te rodea. No tienes que hacer nada extraordinario para ser extraordinaria para mí.",
-      "image": "assets/regalo-07.svg",
-      "alt": "Un corazón dibujado entre las estrellas"
+      "image": "assets/foto-07.webp",
+      "alt": "Recuerdo nuestro en el regalo 7"
     },
     {
       "title": "Un deseo para ti",
       "message": "Esta Navidad deseo que te pasen cosas bonitas. Que encuentres motivos para sonreír, fuerzas para tus sueños y personas que te cuiden con la ternura que mereces.",
-      "image": "assets/regalo-08.svg",
-      "alt": "Un árbol dentro de una bola de nieve"
+      "image": "assets/foto-08.webp",
+      "alt": "Recuerdo nuestro en el regalo 8"
     },
     {
       "title": "Las cosas sencillas",
       "message": "A veces la felicidad cabe en cosas pequeñas: un mensaje tuyo, una mirada, un ratito juntos. Gracias por llenar de significado esos detalles que para mí lo son todo.",
-      "image": "assets/regalo-09.svg",
-      "alt": "Dos guantes y un corazón de invierno"
+      "image": "assets/foto-09.webp",
+      "alt": "Recuerdo nuestro en el regalo 9"
     },
     {
       "title": "Contigo, siempre",
       "message": "No sé cuántas aventuras nos guarda el futuro. Sí sé que me ilusiona descubrirlas contigo, despacito, con cariño y con muchas ganas de cuidarnos.",
-      "image": "assets/regalo-10.svg",
-      "alt": "Dos personas contemplando montañas nevadas"
+      "image": "assets/foto-10.webp",
+      "alt": "Recuerdo nuestro en el regalo 10"
     },
     {
       "title": "Mi mejor regalo",
@@ -106,8 +106,8 @@ window.NAVIDAD = {
     {
       "title": "Que nunca te falte alegría",
       "message": "Que nunca te falten las ganas de cantar, las risas inesperadas y los abrazos sinceros. Me encanta verte feliz, y quiero acompañarte también cuando el día no sea tan fácil.",
-      "image": "assets/regalo-12.svg",
-      "alt": "Un corazón dibujado entre las estrellas"
+      "image": "assets/foto-12.webp",
+      "alt": "Recuerdo nuestro en el regalo 12"
     },
     {
       "title": "Un futuro lleno de luz",
