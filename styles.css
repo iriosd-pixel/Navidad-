@@ -172,3 +172,10 @@ body{overflow-x:hidden}
 @keyframes albumSlide{from{opacity:.35;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.album-photo img.slide-in{animation:none}}
 .reduced-motion .album-photo img.slide-in{animation:none}
+/* Los toques repetidos en la escena no seleccionan títulos ni emojis. Los diálogos conservan texto seleccionable. */
+.christmas-gate,.intro,.path-scene,.tree-stage{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.gate-content{pointer-events:none}
+.gate-content button{pointer-events:auto}
+.gate-snowflake.interactive{width:48px;height:48px;min-width:48px;min-height:48px;border:1px solid #e4eeec38;border-radius:50%;background:#dceff00d;opacity:.84;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.gate-snowflake.interactive:active{background:#e7d49b30}
+@media(max-width:620px){.gate-snowflake.interactive{width:50px;height:50px;min-width:50px;min-height:50px;opacity:.9}}
