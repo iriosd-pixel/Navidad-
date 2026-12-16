@@ -1,6 +1,21 @@
 /* PERSONALIZA AQUÍ: títulos, mensajes, imágenes y audios. */
 window.NAVIDAD = {
   "recipient": "mi amor",
+  "unlockAt": "2026-12-25T00:00:00-05:00",
+  "countdownMessages": [
+    "Hay regalos que se disfrutan más cuando llega el momento perfecto.",
+    "Cada estrella guarda un deseo bonito para ti.",
+    "La Navidad se acerca, y con ella un pedacito de todo mi amor.",
+    "Mientras llega la noche, imagina cuántos abrazos caben en un regalo.",
+    "La noche se llena de luces cuando pienso en ti.",
+    "Muy pronto, cada regalo te contará algo que llevo en el corazón.",
+    "Que esta espera te abrace con la misma ternura que quisiera darte.",
+    "Hasta las estrellas cuentan los minutos para celebrar contigo.",
+    "Guardo una sorpresa para ti bajo las luces del árbol.",
+    "Cada copo de nieve trae un deseo: que siempre seas feliz.",
+    "La Navidad es más bonita cuando puedo compartirla contigo.",
+    "Falta poquito para abrir un camino hecho de recuerdos y amor."
+  ],
   "signature": "Con todo mi amor, para ti ♡",
   "finalTitle": "Mi Navidad más bonita es contigo.",
   "finalMessage": "Que la vida nos regale muchos momentos para seguir eligiéndonos. Hoy, entre todas estas estrellas, mi deseo sigue siendo el mismo: verte feliz y compartir contigo todo este amor. Te amo. Feliz Navidad.",

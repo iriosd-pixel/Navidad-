@@ -6,8 +6,33 @@
   <title>Una Navidad contigo ✧</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="christmas-locked">
 <canvas id="sky" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
+<section id="christmasGate" class="christmas-gate" aria-labelledby="gateTitle">
+ <div id="gateStars" class="gate-stars" aria-hidden="true"></div>
+ <div class="gate-shooting-stars" aria-hidden="true"><span></span><span></span><span></span></div>
+ <div id="gateSnow" class="gate-snow" aria-hidden="true"></div>
+ <div class="countdown-gifts" aria-hidden="true"></div>
+ <div id="gateTrees" class="gate-trees" aria-hidden="true"></div>
+ <div class="gate-content">
+  <p class="eyebrow gate-eyebrow"><span></span> UNA SORPRESA TE ESPERA <span></span></p>
+  <div class="gate-star" aria-hidden="true">✧</div>
+  <h1 id="gateTitle">La magia de<br><em>Navidad está por llegar.</em></h1>
+  <p class="gate-lead">Preparé algo especial para ti. Esta sorpresa se abrirá cuando llegue Navidad.</p>
+  <div id="countdown" class="countdown" role="timer" aria-label="Tiempo que falta para Navidad" aria-live="off">
+   <div class="countdown-unit"><span id="countDays">00</span><span>DÍAS</span></div>
+   <span class="countdown-separator" aria-hidden="true">:</span>
+   <div class="countdown-unit"><span id="countHours">00</span><span>HORAS</span></div>
+   <span class="countdown-separator" aria-hidden="true">:</span>
+   <div class="countdown-unit"><span id="countMinutes">00</span><span>MIN</span></div>
+   <span class="countdown-separator" aria-hidden="true">:</span>
+   <div class="countdown-unit"><span id="countSeconds">00</span><span>SEG</span></div>
+  </div>
+  <p id="countdownPhrase" class="gate-phrase" aria-live="polite">Hay regalos que se disfrutan más cuando llega el momento perfecto.</p>
+  <p class="gate-date">SE ABRE EL 25 DE DICIEMBRE · 00:00 HORA DE ECUADOR</p>
+  <noscript><p class="gate-noscript">Activa JavaScript para ver la cuenta regresiva y descubrir la sorpresa.</p></noscript>
+ </div>
+</section>
 <header class="topbar"><a class="brand" href="#inicio" aria-label="Ir al inicio"><span class="brand-star">✧</span><span>UNA NAVIDAD<br><b>CONTIGO</b></span></a><div class="top-actions"><button id="motionButton" class="icon-button" aria-label="Reducir animaciones" title="Reducir animaciones">✧</button><button id="soundButton" class="sound-button" aria-expanded="false"><span id="soundIcon">♫</span><span>Música</span><i class="sound-dot"></i></button></div></header>
 <aside id="musicPanel" class="music-panel" hidden aria-label="Música de Navidad"><div class="panel-heading"><span>La banda sonora de esta noche</span><button id="closeMusic" class="icon-button" aria-label="Cerrar música">×</button></div><button id="playMusic" class="small-button">Reproducir música</button><label>Melodía<select id="trackSelect"></select></label><label class="volume-label">Volumen <output id="volumeValue">35%</output><input id="volume" type="range" min="0" max="100" value="35"></label><label class="upload-audio">Añadir mi audio<input id="customAudio" type="file" accept="audio/*"></label><p>Melodías instrumentales de campanitas.<br>La música comienza cuando tú la activas.</p></aside>
 <main>
@@ -26,5 +51,5 @@
 <dialog id="giftDialog" class="gift-dialog" aria-labelledby="giftTitle" aria-describedby="giftMessage"><button id="closeGift" class="dialog-close" aria-label="Cerrar regalo">×</button><div class="gift-art-wrap"><img id="giftImage" alt=""><span id="giftNumber" class="photo-number"></span></div><div class="gift-letter"><p id="giftEyebrow" class="eyebrow">UN REGALO PARA TI</p><h2 id="giftTitle"></h2><p id="giftMessage"></p><span class="letter-heart" aria-hidden="true">♡</span><button id="continueGift" class="gold-button">Guardar en mi corazón <span>♡</span></button></div></dialog>
 <canvas id="confetti" aria-hidden="true"></canvas><div id="toast" role="status"></div><noscript>Activa JavaScript para descubrir esta sorpresa navideña.</noscript>
 <script id="embeddedConfig" type="application/json">null</script>
-<script src="config.js"></script><script src="music.js"></script><script src="app.js"></script>
+<script src="config.js"></script><script src="christmas-gate.js"></script><script src="music.js"></script><script src="app.js"></script>
 </body></html>

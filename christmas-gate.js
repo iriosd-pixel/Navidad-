@@ -1,0 +1,140 @@
+(() => {
+  'use strict';
+
+  const gate = document.getElementById('christmasGate');
+  const config = window.NAVIDAD || {};
+  const releaseAt = Date.parse(config.unlockAt);
+  const phrase = document.getElementById('countdownPhrase');
+  const countdownMessages = Array.isArray(config.countdownMessages) ? config.countdownMessages : [];
+  const starsField = document.getElementById('gateStars');
+  const snowField = document.getElementById('gateSnow');
+  const treesField = document.getElementById('gateTrees');
+  let countdownTimer = null;
+  let phraseTimer = null;
+  const fields = {
+    days: document.getElementById('countDays'),
+    hours: document.getElementById('countHours'),
+    minutes: document.getElementById('countMinutes'),
+    seconds: document.getElementById('countSeconds')
+  };
+  const giftField = document.querySelector('.countdown-gifts');
+
+  if (!gate || !phrase || Object.values(fields).some(field => !field) || !giftField || !starsField || !snowField || !treesField) {
+    throw new Error('No se pudo inicializar la portada navideña: faltan elementos requeridos.');
+  }
+
+  function addNightSky() {
+    for (let i = 0; i < 75; i++) {
+      const star = document.createElement('span');
+      star.className = 'gate-star-dot';
+      star.style.left = `${(i * 47 + 3) % 100}%`;
+      star.style.top = `${(i * 61 + 5) % 78}%`;
+      star.style.setProperty('--star-size', `${1 + i % 3}px`);
+      star.style.setProperty('--twinkle-duration', `${2.2 + i % 5 * 0.7}s`);
+      star.style.setProperty('--twinkle-delay', `${-i % 7}s`);
+      starsField.append(star);
+    }
+
+    for (let i = 0; i < 48; i++) {
+      const flake = document.createElement('span');
+      flake.className = 'gate-snowflake';
+      flake.textContent = i % 4 === 0 ? '✦' : '·';
+      flake.style.left = `${(i * 43 + 7) % 100}%`;
+      flake.style.setProperty('--snow-size', `${8 + i % 5 * 3}px`);
+      flake.style.setProperty('--snow-duration', `${9 + i % 8 * 2}s`);
+      flake.style.setProperty('--snow-delay', `${-i * 1.3}s`);
+      flake.style.setProperty('--snow-drift', `${i % 2 ? 35 : -28}px`);
+      snowField.append(flake);
+    }
+  }
+
+  function addGrowingTrees() {
+    const trees = [
+      { left: 3, width: 120, height: 190, delay: 0.2, tone: 'far' },
+      { left: 19, width: 90, height: 145, delay: 0.45, tone: 'near' },
+      { left: 39, width: 74, height: 118, delay: 0.7, tone: 'far' },
+      { left: 68, width: 105, height: 166, delay: 0.35, tone: 'near' },
+      { left: 84, width: 125, height: 205, delay: 0.1, tone: 'far' }
+    ];
+    const treeArt = '<svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg"><path d="M50 5 36 29h8L28 50h10L20 74h12L10 101h19l-7 12h56l-7-12h19L68 74h12L62 50h10L56 29h8L50 5Z" fill="currentColor"/><path d="M50 18 33 49h10L25 75h14L19 101h62L61 75h14L57 49h10L50 18Z" fill="#ffffff" opacity=".09"/><path d="M50 112v24" stroke="#725239" stroke-width="9"/><path d="M34 55q16 12 32 0M26 80q24 15 48 0M19 104q31 14 62 0" fill="none" stroke="#e1c58a" stroke-width="2.5" opacity=".8"/><g fill="#f3d48f"><circle cx="40" cy="48" r="2.5"/><circle cx="58" cy="64" r="2.5"/><circle cx="38" cy="79" r="2.5"/><circle cx="65" cy="91" r="2.5"/><circle cx="43" cy="102" r="2.5"/></g><path d="m50 0 2.8 6.1 6.6.7-4.9 4.5 1.3 6.5-5.8-3.3-5.8 3.3 1.3-6.5-4.9-4.5 6.6-.7Z" fill="#f5d992"/></svg>';
+
+    trees.forEach(tree => {
+      const element = document.createElement('span');
+      element.className = `gate-tree ${tree.tone}`;
+      element.style.left = `${tree.left}%`;
+      element.style.width = `${tree.width}px`;
+      element.style.height = `${tree.height}px`;
+      element.style.setProperty('--tree-delay', `${tree.delay}s`);
+      element.innerHTML = treeArt;
+      treesField.append(element);
+    });
+  }
+
+  function addFallingGifts() {
+    for (let i = 0; i < 14; i++) {
+      const gift = document.createElement('span');
+      gift.className = 'countdown-gift';
+      gift.textContent = '🎁';
+      gift.style.left = `${(i * 37 + 8) % 96}%`;
+      gift.style.setProperty('--gift-duration', `${13 + (i % 5) * 2}s`);
+      gift.style.setProperty('--gift-delay', `${-i * 1.8}s`);
+      gift.style.setProperty('--gift-size', `${18 + (i % 4) * 7}px`);
+      giftField.append(gift);
+    }
+  }
+
+  function unlock() {
+    window.clearInterval(countdownTimer);
+    window.clearInterval(phraseTimer);
+    window.NAVIDAD_GATE.locked = false;
+    document.body.classList.remove('christmas-locked');
+    gate.hidden = true;
+    if (window.location.hash !== '#inicio') {
+      window.location.hash = 'inicio';
+    }
+  }
+
+  function updateCountdown() {
+    const remaining = releaseAt - Date.now();
+    if (remaining <= 0) {
+      unlock();
+      return;
+    }
+
+    const totalSeconds = Math.floor(remaining / 1000);
+    fields.days.textContent = String(Math.floor(totalSeconds / 86400)).padStart(2, '0');
+    fields.hours.textContent = String(Math.floor(totalSeconds % 86400 / 3600)).padStart(2, '0');
+    fields.minutes.textContent = String(Math.floor(totalSeconds % 3600 / 60)).padStart(2, '0');
+    fields.seconds.textContent = String(totalSeconds % 60).padStart(2, '0');
+  }
+
+  function rotatePhrase() {
+    if (!countdownMessages.length) return;
+    let index = 0;
+    phrase.textContent = countdownMessages[index];
+    phraseTimer = window.setInterval(() => {
+      index = (index + 1) % countdownMessages.length;
+      phrase.textContent = countdownMessages[index];
+    }, 7000);
+  }
+
+  addNightSky();
+  addGrowingTrees();
+  addFallingGifts();
+
+  if (!Number.isFinite(releaseAt)) {
+    phrase.textContent = 'No se pudo cargar la fecha de apertura. Revisa unlockAt en config.js.';
+    console.error('NAVIDAD.unlockAt debe ser una fecha válida, por ejemplo 2026-12-25T00:00:00-05:00.');
+    return;
+  }
+
+  window.NAVIDAD_GATE = { locked: Date.now() < releaseAt };
+  if (!window.NAVIDAD_GATE.locked) {
+    unlock();
+    return;
+  }
+
+  updateCountdown();
+  rotatePhrase();
+  countdownTimer = window.setInterval(updateCountdown, 1000);
+})();
