@@ -114,6 +114,13 @@
       element.style.height = `${tree.height}px`;
       element.style.setProperty('--tree-delay', `${tree.delay}s`);
       element.innerHTML = treeArt;
+      const present = document.createElement('button');
+      present.type = 'button';
+      present.className = 'gate-tree-gift';
+      present.textContent = '🎁';
+      present.setAttribute('aria-label', 'Tocar el regalo bajo el árbol para ver un destello');
+      present.addEventListener('click', event => showInteraction(event, present));
+      element.append(present);
       treesField.append(element);
     });
   }

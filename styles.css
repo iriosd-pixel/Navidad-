@@ -179,3 +179,14 @@ body{overflow-x:hidden}
 .gate-snowflake.interactive{width:48px;height:48px;min-width:48px;min-height:48px;border:1px solid #e4eeec38;border-radius:50%;background:#dceff00d;opacity:.84;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .gate-snowflake.interactive:active{background:#e7d49b30}
 @media(max-width:620px){.gate-snowflake.interactive{width:50px;height:50px;min-width:50px;min-height:50px;opacity:.9}}
+
+/* Toda la portada responde a toques repetidos sin seleccionar frases. */
+body.christmas-locked{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.christmas-locked input,body.christmas-locked textarea,body.christmas-locked select{-webkit-user-select:auto;user-select:auto}
+.christmas-gate button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.gate-tree:after{content:none}
+.gate-tree svg{pointer-events:none}
+.gate-tree-gift{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);width:48px;height:48px;display:grid;place-items:center;border:0;background:transparent;color:inherit;font-size:clamp(21px,2vw,27px);filter:drop-shadow(0 2px 4px #0008);pointer-events:auto;cursor:pointer;z-index:2}
+.gate-tree-gift:focus-visible{outline:2px solid var(--gold);outline-offset:1px;border-radius:50%}
+.gate-tree-gift.sparkle{filter:drop-shadow(0 0 15px #f5df9d)}
+@media(max-width:620px){.gate-tree-gift{width:52px;height:52px;bottom:-18px}.gate-tree:nth-child(4){left:60%!important}.gate-tree:nth-child(5){left:calc(100% - 95px)!important}}
