@@ -100,6 +100,7 @@
     const start = performance.now();
     rockets = [];
     function frame(now) {
+      if (reduced()) { fx.clearRect(0, 0, innerWidth, innerHeight); fireworks.style.display = 'none'; return; }
       fx.clearRect(0, 0, innerWidth, innerHeight);
       const elapsed = now - start;
       if (elapsed < 3600 && Math.random() < .2) {
@@ -181,7 +182,10 @@
   let albumIndex = 0, albumTimer = 0, auto = true;
   function showSlide() {
     const gift = config.gifts[albumIndex];
+    $('#albumImage').classList.remove('slide-in');
+    void $('#albumImage').offsetWidth;
     $('#albumImage').src = gift.image;
+    $('#albumImage').classList.add('slide-in');
     $('#albumImage').alt = gift.alt || gift.title;
     $('#albumCount').textContent = `RECUERDO ${albumIndex + 1} / 20`;
     $('#albumTitle').textContent = gift.title;
@@ -197,6 +201,7 @@
   $('#albumNext').addEventListener('click', () => { albumIndex = (albumIndex + 1) % 20; showSlide(); scheduleSlide(); });
   $('#albumPlay').addEventListener('click', () => { auto = !auto; scheduleSlide(); });
   album.addEventListener('close', () => clearInterval(albumTimer));
+  window.addEventListener('navidad:motion-change', () => { if (album.open) scheduleSlide(); });
 
   // Postales descargables dibujadas en el navegador; no se envía la respuesta a ningún servidor.
   function makeCard(title, subtitle) {
