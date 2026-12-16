@@ -1,8 +1,8 @@
 # Una Navidad contigo 🎄
 
-Sitio navideño interactivo listo para GitHub Pages. Edita `config.js` para cambiar los mensajes e imágenes de los 20 regalos y los cinco del camino. Las fotos se guardan en `assets/`; cambia el campo `image` a una ruta como `assets/mi-foto-01.jpg`. Los estilos están en `styles.css` y las animaciones en `app.js`.
+Sitio navideño interactivo listo para GitHub Pages. Edita `config.js` para cambiar los mensajes e imágenes de los 20 regalos y los cinco del camino, además de las frases flotantes en `interactionPhrases`. Las fotos se guardan en `assets/`; cambia el campo `image` a una ruta como `assets/mi-foto-01.jpg`. Los estilos están en `styles.css` y las animaciones en `app.js`.
 
-La portada muestra una cuenta regresiva hasta la fecha de `unlockAt` en `config.js`, alterna las frases de `countdownMessages` y cambia el deseo diario definido en `dailyWishes`. La fecha indica la hora de Ecuador (ECT, UTC−5); tocar los regalos que caen produce un destello. La primera ilustración del camino se precarga de inmediato y las siguientes imágenes se cargan discretamente en segundo plano; el audio se carga cuando se necesita.
+La portada muestra una cuenta regresiva hasta la fecha de `unlockAt` en `config.js`, alterna las frases de `countdownMessages` y cambia el deseo diario definido en `dailyWishes`. La fecha indica la hora de Ecuador (ECT, UTC−5). Tocar los regalos o algunos copos de nieve muestra un destello y una frase breve; si la música está activada, también suena una campanita. En el árbol hay copos interactivos que siguen la nevada. Los efectos flotantes respetan la opción de movimiento reducido. La primera ilustración del camino se precarga de inmediato y las siguientes imágenes se cargan discretamente en segundo plano; el audio se carga cuando se necesita.
 
 En el árbol puedes marcar regalos con el corazón y filtrar tus favoritos; estos y el historial de regalos abiertos se conservan durante la sesión del navegador. Al abrir los veinte se activa una celebración y aparece un regalo secreto antes del mensaje final. Allí puedes copiar la dedicatoria o descargarla como una tarjeta PNG.
 

@@ -26,6 +26,16 @@ window.NAVIDAD = {
     "Ojalá guardes un ratito para aquello que te hace feliz.",
     "Que la ternura te acompañe incluso en los días más ocupados."
   ],
+  "interactionPhrases": [
+    "Una estrella me recuerda a ti.",
+    "Que la Navidad te abrace con todo mi amor.",
+    "Tu sonrisa ilumina esta noche.",
+    "Un deseo bonito acaba de llegar para ti.",
+    "Cada copo trae un poquito de mi cariño.",
+    "Donde estás tú, siempre hay magia.",
+    "Que nunca te falte una razón para sonreír.",
+    "Esta lucecita guarda un abrazo para ti."
+  ],
   "secretGift": {
     "title": "Mi regalo número 21",
     "message": "Si llegaste hasta aquí, ya descubriste cada recuerdo que preparé para ti. Mi sorpresa secreta es esta: entre todos los regalos, el más bonito sigue siendo poder compartir mi vida contigo. Gracias por llegar hasta el final. Te amo."

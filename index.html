@@ -12,7 +12,7 @@
 <section id="christmasGate" class="christmas-gate" aria-labelledby="gateTitle">
  <div id="gateStars" class="gate-stars" aria-hidden="true"></div>
  <div class="gate-shooting-stars" aria-hidden="true"><span></span><span></span><span></span></div>
- <div id="gateSnow" class="gate-snow" aria-hidden="true"></div>
+ <div id="gateSnow" class="gate-snow" role="group" aria-label="Copos de nieve interactivos y decorativos"></div>
  <div id="countdownGifts" class="countdown-gifts" role="group" aria-label="Regalos que puedes tocar para ver un destello"></div>
  <div id="gateSparkles" class="gate-sparkles" aria-hidden="true"></div>
  <div id="gateTrees" class="gate-trees" aria-hidden="true"></div>
@@ -50,6 +50,9 @@
 </section>
 <section id="final" class="scene finale" hidden aria-labelledby="finalTitle"><div class="final-halo" aria-hidden="true"></div><p class="eyebrow">04 / MI DESEO MÁS BONITO</p><div class="final-star" aria-hidden="true">✧</div><h2 id="finalTitle" class="falling-letters" tabindex="-1"></h2><p id="finalMessage" class="final-message"></p><p class="signature" id="signature"></p><div class="final-actions"><button id="revisit" class="outline-button">Volver a nuestros regalos</button><button id="copyFinal" class="outline-button">Copiar dedicatoria</button><button id="downloadCard" class="outline-button">Descargar tarjeta</button><button id="replayLetters" class="text-button">Ver la magia otra vez ↺</button></div></section>
 </main>
+<div id="treeSnowInteractions" class="tree-snow-interactions" role="group" aria-label="Copos de nieve interactivos del árbol" hidden></div>
+<div id="interactionEffects" class="interaction-effects" aria-hidden="true"></div>
+<p id="interactionAnnouncement" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
 <nav class="chapter-nav" aria-label="Capítulos"><button data-scene="inicio" class="current"><i></i><span>El comienzo</span></button><b></b><button data-scene="camino" disabled><i></i><span>El camino</span></button><b></b><button data-scene="arbol" disabled><i></i><span>Los regalos</span></button><b></b><button data-scene="final" disabled><i></i><span>Mi deseo</span></button></nav>
 <dialog id="giftDialog" class="gift-dialog" aria-labelledby="giftTitle" aria-describedby="giftMessage"><button id="closeGift" class="dialog-close" aria-label="Cerrar regalo">×</button><div class="gift-art-wrap"><img id="giftImage" alt=""><span id="giftNumber" class="photo-number"></span></div><div class="gift-letter"><p id="giftEyebrow" class="eyebrow">UN REGALO PARA TI</p><h2 id="giftTitle"></h2><p id="giftMessage"></p><span class="letter-heart" aria-hidden="true">♡</span><button id="continueGift" class="gold-button">Guardar en mi corazón <span>♡</span></button></div></dialog>
 <dialog id="historyDialog" class="history-dialog" aria-labelledby="historyTitle"><button id="closeHistory" class="dialog-close" aria-label="Cerrar historial">×</button><p class="eyebrow">NUESTRO CAMINO</p><h2 id="historyTitle">Recuerdos que ya abriste</h2><div class="history-columns"><section aria-labelledby="pathHistoryHeading"><h3 id="pathHistoryHeading">El sendero <span id="pathHistoryCount"></span></h3><ol id="pathHistoryList"></ol><p id="pathHistoryEmpty" class="history-empty">Aún no has abierto regalos del sendero.</p></section><section aria-labelledby="giftHistoryHeading"><h3 id="giftHistoryHeading">El árbol <span id="giftHistoryCount"></span></h3><ol id="giftHistoryList"></ol><p id="giftHistoryEmpty" class="history-empty">Aún no has abierto regalos del árbol.</p></section></div><button id="closeHistoryDone" class="outline-button">Volver a los regalos</button></dialog>

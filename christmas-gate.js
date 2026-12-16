@@ -11,6 +11,9 @@
   const starsField = document.getElementById('gateStars');
   const snowField = document.getElementById('gateSnow');
   const treesField = document.getElementById('gateTrees');
+  const interactionEffects = document.getElementById('interactionEffects');
+  const interactionAnnouncement = document.getElementById('interactionAnnouncement');
+  const interactionPhrases = Array.isArray(config.interactionPhrases) ? config.interactionPhrases : [];
   let countdownTimer = null;
   let phraseTimer = null;
   const fields = {
@@ -21,9 +24,43 @@
   };
   const giftField = document.querySelector('.countdown-gifts');
 
-  if (!gate || !phrase || !dailyWish || Object.values(fields).some(field => !field) || !giftField || !starsField || !snowField || !treesField) {
+  if (!gate || !phrase || !dailyWish || Object.values(fields).some(field => !field) || !giftField || !starsField || !snowField || !treesField || !interactionEffects || !interactionAnnouncement) {
     throw new Error('No se pudo inicializar la portada navideña: faltan elementos requeridos.');
   }
+
+  function showInteraction(event, source) {
+    const bounds = source.getBoundingClientRect();
+    const x = event.detail === 0 ? bounds.left + bounds.width / 2 : event.clientX;
+    const y = event.detail === 0 ? bounds.top + bounds.height / 2 : event.clientY;
+    const phrases = interactionPhrases.length ? interactionPhrases : ['Que la magia de esta noche te acompañe.'];
+    const message = phrases[Math.floor(Math.random() * phrases.length)];
+    const sparkle = document.createElement('span');
+    const floatingPhrase = document.createElement('span');
+
+    sparkle.className = 'interaction-sparkle';
+    sparkle.textContent = '✧';
+    sparkle.style.left = `${x}px`;
+    sparkle.style.top = `${y}px`;
+    floatingPhrase.className = 'floating-phrase';
+    floatingPhrase.textContent = message;
+    floatingPhrase.style.left = `${x}px`;
+    floatingPhrase.style.top = `${y}px`;
+    interactionEffects.append(sparkle, floatingPhrase);
+    window.NAVIDAD_MUSIC?.chime();
+    source.classList.remove('sparkle');
+    void source.offsetWidth;
+    source.classList.add('sparkle');
+    window.clearTimeout(source.interactionTimer);
+    source.interactionTimer = window.setTimeout(() => source.classList.remove('sparkle'), 800);
+    interactionAnnouncement.textContent = '';
+    window.setTimeout(() => {
+      interactionAnnouncement.textContent = message;
+    }, 20);
+    window.setTimeout(() => sparkle.remove(), 1000);
+    window.setTimeout(() => floatingPhrase.remove(), 2800);
+  }
+
+  window.showNavidadInteraction = showInteraction;
 
   function addNightSky() {
     for (let i = 0; i < 75; i++) {
@@ -38,9 +75,17 @@
     }
 
     for (let i = 0; i < 48; i++) {
-      const flake = document.createElement('span');
-      flake.className = 'gate-snowflake';
-      flake.textContent = i % 4 === 0 ? '✦' : '·';
+      const interactive = i % 6 === 0;
+      const flake = document.createElement(interactive ? 'button' : 'span');
+      flake.className = `gate-snowflake${interactive ? ' interactive' : ''}`;
+      flake.textContent = interactive ? '❄' : i % 4 === 0 ? '✦' : '·';
+      if (interactive) {
+        flake.type = 'button';
+        flake.setAttribute('aria-label', 'Tocar el copo para ver un destello y una frase');
+        flake.addEventListener('click', event => showInteraction(event, flake));
+      } else {
+        flake.setAttribute('aria-hidden', 'true');
+      }
       flake.style.left = `${(i * 43 + 7) % 100}%`;
       flake.style.setProperty('--snow-size', `${8 + i % 5 * 3}px`);
       flake.style.setProperty('--snow-duration', `${9 + i % 8 * 2}s`);
@@ -83,13 +128,7 @@
       gift.style.setProperty('--gift-duration', `${13 + (i % 5) * 2}s`);
       gift.style.setProperty('--gift-delay', `${-i * 1.8}s`);
       gift.style.setProperty('--gift-size', `${18 + (i % 4) * 7}px`);
-      gift.addEventListener('click', () => {
-        gift.classList.remove('sparkle');
-        void gift.offsetWidth;
-        gift.classList.add('sparkle');
-        window.clearTimeout(gift.sparkleTimer);
-        gift.sparkleTimer = window.setTimeout(() => gift.classList.remove('sparkle'), 750);
-      });
+      gift.addEventListener('click', event => showInteraction(event, gift));
       giftField.append(gift);
     }
   }

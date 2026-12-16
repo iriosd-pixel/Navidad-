@@ -109,3 +109,19 @@ body.christmas-locked>main,body.christmas-locked>.chapter-nav,body.christmas-loc
 @media(prefers-reduced-motion:reduce){.countdown-gift.sparkle:after{animation:none!important;opacity:.9;transform:translate(-50%,-50%) scale(1)}}
 @media(max-width:620px){.christmas-gate{padding:72px 16px 60px}.gate-content{transform:translateY(-22px)}.gate-eyebrow{margin-bottom:10px}.gate-star{font-size:38px}.christmas-gate h1{max-width:520px;font-size:clamp(36px,8.4vw,50px);line-height:1.04;margin:10px auto}.gate-lead{font-size:12px;line-height:1.65}.countdown{margin:22px auto 16px}.countdown-unit{gap:5px}.gate-phrase{max-width:370px;min-height:0;font-size:14px}.gate-daily-wish{margin-top:9px;font-size:11px}.gate-date{margin-top:11px}.gate-trees{height:16%}}
 html{overflow-x:hidden}
+.gate-snowflake.interactive{width:34px;height:34px;padding:0;border:0;background:transparent;pointer-events:auto;cursor:pointer;font-size:var(--snow-size);line-height:1}
+.gate-snowflake.interactive::after{content:"✧";position:absolute;left:50%;top:50%;color:#fff1c8;font-size:1.6em;opacity:0;transform:translate(-50%,-50%) scale(.25);text-shadow:0 0 15px #f4d28a;pointer-events:none}
+.gate-snowflake.interactive.sparkle::after{animation:countdownSparkle .7s ease-out both}
+.tree-snow-interactions{position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none}
+.tree-interactive-snowflake{position:absolute;left:0;top:0;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:transparent;color:#e8f1f0;font-size:15px;line-height:1;opacity:.58;text-shadow:0 0 9px #e6f4f4aa;pointer-events:auto;cursor:pointer;touch-action:manipulation;will-change:transform}
+.tree-interactive-snowflake:hover{opacity:1;filter:drop-shadow(0 0 8px #f4d28a)}
+.tree-interactive-snowflake:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.interaction-effects{position:fixed;inset:0;z-index:110;overflow:hidden;pointer-events:none}
+.interaction-sparkle{position:absolute;color:#fff0bd;font-size:28px;line-height:1;text-shadow:0 0 16px #f2d18a;animation:interactionSparkle .85s ease-out both}
+.floating-phrase{position:absolute;max-width:min(320px,calc(100vw - 24px));padding:6px 12px;border:1px solid #e7c68a55;border-radius:24px;background:#0a1a21eF;color:#ffe7b0;font:italic 13px/1.4 Georgia,serif;text-align:center;text-shadow:0 1px 5px #000;box-shadow:0 5px 20px #0005;transform:translate(-50%,0);animation:floatingPhrase 2.7s ease-out both}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@keyframes interactionSparkle{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-25deg)}35%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.7) rotate(25deg)}}
+@keyframes floatingPhrase{0%{opacity:0;transform:translate(-50%,0)}15%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-62px)}}
+@media(prefers-reduced-motion:reduce){.gate-snowflake.interactive.sparkle::after{animation:none!important;opacity:.9;transform:translate(-50%,-50%) scale(1)}.floating-phrase,.interaction-sparkle{animation:none!important;opacity:1;transform:translate(-50%,-50%)}}
+.reduced-motion .gate-snowflake.interactive.sparkle::after{animation:none!important;opacity:1;transform:translate(-50%,-50%) scale(1)}
+.reduced-motion .floating-phrase,.reduced-motion .interaction-sparkle{animation:none!important;opacity:1;transform:translate(-50%,-50%)}
