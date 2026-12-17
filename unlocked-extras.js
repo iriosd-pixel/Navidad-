@@ -155,7 +155,18 @@
       return (Number.isFinite(da)?da:Infinity)-(Number.isFinite(db)?db:Infinity)||a.i-b.i;
     });
     if(!items.length){const li=document.createElement('li');li.textContent='Abre un regalo para empezar nuestra historia.';list.append(li);}
-    items.forEach(({i,gift})=>{const li=document.createElement('li'),button=document.createElement('button');button.type='button';button.textContent=`${memoryDate(gift,i)} · ${gift.lugar||'Un momento nuestro'} — ${gift.title}`;button.onclick=()=>{$('#timelineDialog').close();app.viewGift(i);};li.append(button);list.append(li);});
+    items.forEach(({i,gift})=>{
+      const li=document.createElement('li'),image=document.createElement('img'),button=document.createElement('button');
+      li.className='timeline-entry';
+      image.src=gift.image;
+      image.alt=gift.alt||gift.title;
+      image.loading='lazy';
+      button.type='button';
+      button.textContent=`${memoryDate(gift,i)} · ${gift.lugar||'Un momento nuestro'} — ${gift.title}`;
+      button.onclick=()=>{$('#timelineDialog').close();app.viewGift(i);};
+      li.append(image,button);
+      list.append(li);
+    });
     $('#timelineDialog').showModal();
   };
 

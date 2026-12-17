@@ -375,6 +375,146 @@ window.NAVIDAD = {
     "initials": "I ♡ T",
     "title": "Nuestra constelación"
   },
+  "publicUrl": "https://iriosd-pixel.github.io/Navidad-/",
+  "dailyMessages": [
+    "Hoy quiero que recuerdes que tu sonrisa hace más bonita cualquier parte del mundo.",
+    "Si el día se siente pesado, guarda este mensaje: siempre puedes apoyarte en mí.",
+    "Una pequeña razón para sonreír hoy: tú eres una de mis personas favoritas.",
+    "No hace falta una fecha especial para decirte que te elijo.",
+    "Que hoy encuentres calma, cariño y una razón nueva para agradecer."
+  ],
+  "openWhen": [
+    {
+      "id": "extrañes",
+      "title": "Ábreme cuando me extrañes",
+      "message": "Cierra los ojos y recuerda nuestros abrazos. Aunque hoy no podamos estar juntos, mi cariño sigue contigo, cerca de tu corazón."
+    },
+    {
+      "id": "triste",
+      "title": "Ábreme cuando estés triste",
+      "message": "No tienes que cargar con todo solo. Respira despacio, recuéstate un momento y recuerda que eres valioso, amado y no estás solo."
+    },
+    {
+      "id": "sonrisa",
+      "title": "Ábreme cuando quieras sonreír",
+      "message": "Te regalo una sonrisa, una canción en la cabeza y todos esos recuerdos que nos hicieron reír hasta olvidarnos del tiempo."
+    }
+  ],
+  "specialLetter": {
+    "title": "Una carta para la próxima Navidad",
+    "openAt": "2027-12-25T00:00:00-05:00",
+    "sealedText": "Esta carta tiene una fecha especial. El contenido aparecerá solamente cuando llegue el momento.",
+    "message": "Si estás leyendo esto, llegó el día. Quiero recordarte que cada Navidad contigo ha sido un regalo y que sigo eligiéndote con todo mi corazón."
+  },
+  "places": [
+    {
+      "title": "Donde empezó nuestra historia",
+      "x": 25,
+      "y": 34,
+      "giftIndex": 0,
+      "date": "2023",
+      "message": "El lugar donde comenzó todo lo que hoy guardamos con cariño."
+    },
+    {
+      "title": "Nuestra primera foto",
+      "x": 48,
+      "y": 55,
+      "giftIndex": 2,
+      "date": "1 de junio de 2023",
+      "message": "Una foto sencilla que se convirtió en uno de nuestros recuerdos favoritos."
+    },
+    {
+      "title": "Nuestro primer beso",
+      "x": 72,
+      "y": 28,
+      "giftIndex": 6,
+      "date": "2 de septiembre de 2024",
+      "message": "Un instante pequeño que cambió la forma de llamar a nuestra historia."
+    },
+    {
+      "title": "Volver a encontrarnos",
+      "x": 68,
+      "y": 72,
+      "giftIndex": 10,
+      "date": "12 de noviembre de 2026",
+      "message": "Un abrazo que hizo que la espera pesara un poco menos."
+    },
+    {
+      "title": "Te elijo a ti",
+      "x": 24,
+      "y": 76,
+      "giftIndex": 19,
+      "date": "Nuestra historia",
+      "message": "Cada camino importante termina regresando al mismo lugar: tú."
+    }
+  ],
+  "quizQuestions": [
+    {
+      "question": "¿En qué año nos encontramos por primera vez?",
+      "choices": ["2022", "2023", "2024"],
+      "answer": 1
+    },
+    {
+      "question": "¿Qué día nos hicimos novios?",
+      "choices": ["1 de septiembre", "2 de septiembre", "5 de septiembre"],
+      "answer": 1
+    },
+    {
+      "question": "¿Cuál fue nuestro primer regalo de Navidad como novios?",
+      "choices": ["Una carta", "Una foto", "Una Navidad juntos"],
+      "answer": 2
+    }
+  ],
+  "pairGame": [
+    {
+      "prompt": "El comienzo de nuestra historia",
+      "giftIndex": 0
+    },
+    {
+      "prompt": "Nuestro primer beso",
+      "giftIndex": 6
+    },
+    {
+      "prompt": "Volver a encontrarnos",
+      "giftIndex": 10
+    }
+  ],
+  "specialMode": {
+    "enabled": true,
+    "kind": "anniversary",
+    "title": "Nuestro aniversario",
+    "date": "2027-09-02",
+    "message": "Hoy celebramos una historia que sigue creciendo, una sonrisa a la vez.",
+    "accent": "#f2a8aa"
+  },
+  "anniversary": {
+    "date": "2027-09-02T00:00:00-05:00",
+    "title": "Nuestro aniversario",
+    "message": "Hoy hace un año más que seguimos eligiéndonos."
+  },
+  "themes": [
+    {
+      "id": "navidad",
+      "name": "Noche de Navidad",
+      "background": "#050c14",
+      "accent": "#e7c68a",
+      "green": "#183f38"
+    },
+    {
+      "id": "rosa",
+      "name": "Rosa romántico",
+      "background": "#160c16",
+      "accent": "#efbdc4",
+      "green": "#3a2a3d"
+    },
+    {
+      "id": "bosque",
+      "name": "Bosque nocturno",
+      "background": "#071713",
+      "accent": "#cbd7a7",
+      "green": "#1d4b3e"
+    }
+  ],
   "timeCapsule": {
     "openAt": "2027-12-25T00:00:00-05:00",
     "title": "Para la próxima Navidad"

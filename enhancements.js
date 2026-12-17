@@ -60,6 +60,7 @@
 
   // Puzzle deslizante: se mezcla con movimientos válidos desde la solución.
   const board = $('#puzzleBoard');
+  let puzzleImage = 'assets/regalo-01.svg';
   let tiles = [1, 2, 3, 4, 5, 6, 7, 8, 0];
   const neighbors = index => [index - 3, index + 3, index % 3 ? index - 1 : -1, index % 3 < 2 ? index + 1 : -1].filter(n => n >= 0 && n < 9);
   function renderPuzzle() {
@@ -71,6 +72,7 @@
       tile.setAttribute('aria-label', number ? `Mover pieza ${number}` : 'Espacio vacío');
       if (number) {
         const original = number - 1;
+        tile.style.backgroundImage = `url("${puzzleImage}")`;
         tile.style.backgroundPosition = `${(original % 3) * 50}% ${Math.floor(original / 3) * 50}%`;
         tile.addEventListener('click', () => {
           const blank = tiles.indexOf(0);
@@ -101,6 +103,13 @@
   }
   $('#puzzleButton').addEventListener('click', () => { shufflePuzzle(); $('#puzzleDialog').showModal(); });
   $('#puzzleShuffle').addEventListener('click', shufflePuzzle);
+  window.NAVIDAD_PUZZLE = {
+    openPersonal(src) {
+      puzzleImage = src;
+      shufflePuzzle();
+      $('#puzzleDialog').showModal();
+    }
+  };
 
   // Fuegos artificiales: el canvas no captura toques y se apaga al terminar.
   const fireworks = $('#fireworksCanvas');
