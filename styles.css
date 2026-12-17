@@ -232,5 +232,20 @@ body.christmas-locked input,body.christmas-locked textarea,body.christmas-locked
 #capsulePlayback{max-width:100%}
 @media(max-width:620px){.star-hold-indicator{top:3%}.unlocked-dialog{padding:26px 16px}.unlocked-dialog h2{font-size:29px}.unlocked-dialog .unlocked-actions button{font-size:11px}}
 @media(max-width:620px){.tree-scene{height:auto;min-height:0;padding-bottom:145px}.tree-copy{min-height:0}.tree-stage{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:640px;margin-top:30px}.tree-scene:has(.final-unlock:not([hidden])){min-height:0}.final-unlock{position:relative;bottom:auto;left:50%;margin-top:35px}}
+/* En móvil el encabezado, el progreso y las opciones ocupan espacio real antes del árbol. */
+@media(max-width:620px){
+  .tree-scene{padding-top:105px;padding-bottom:145px}
+  .tree-copy{width:auto;margin:0 20px;padding:0;min-height:0}
+  .tree-copy h2{overflow-wrap:break-word}
+  .gift-progress{position:static;top:auto;right:auto;margin:17px 0 12px;max-width:100%}
+  .tree-copy .rotate-tip{margin-top:8px}
+  .tree-options{margin-top:12px;max-width:none}
+  .tree-stage{position:relative;top:auto;bottom:auto;left:auto;right:auto;height:740px;min-height:740px;margin-top:28px}
+  .gifts-heading{top:49%}
+  .tree-gifts{top:58%;gap:11px 0}
+  .gift-helper{top:97%;padding:0 20px}
+  .final-unlock{margin-top:42px}
+  .music-panel{position:fixed;top:76px;left:8px;right:8px;width:auto;max-height:calc(100dvh - 96px);overflow:auto}
+}
 @media(prefers-reduced-motion:reduce){.wish-meteor,.star-hold-indicator.holding,.hold-present.holding:after,.voucher-jar.shaken,.just-sealed .wax-seal{animation:none!important}}
 .reduced-motion .wish-meteor,.reduced-motion .star-hold-indicator.holding,.reduced-motion .hold-present.holding:after,.reduced-motion .voucher-jar.shaken,.reduced-motion .just-sealed .wax-seal{animation:none!important}
