@@ -138,6 +138,15 @@
   });
 
   // Línea del tiempo: solo recuerdos ya descubiertos; fechas ausentes conservan el orden de los regalos.
+  function memoryDate(gift,i){
+    const value=gift.fecha||'';
+    if(/^\d{4}$/.test(value))return value;
+    if(/^\d{4}-\d{2}(-\d{2})?$/.test(value)){
+      const parts=value.split('-').map(Number),date=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]||1));
+      return new Intl.DateTimeFormat('es-EC',{timeZone:'UTC',year:'numeric',month:'long',...(parts.length===3?{day:'numeric'}:{})}).format(date);
+    }
+    return gift.fechaTexto||`Recuerdo ${i+1}`;
+  }
   $('#timelineButton').onclick=()=>{
     if(!ready())return;
     const list=$('#timelineList');list.replaceChildren();
@@ -146,7 +155,7 @@
       return (Number.isFinite(da)?da:Infinity)-(Number.isFinite(db)?db:Infinity)||a.i-b.i;
     });
     if(!items.length){const li=document.createElement('li');li.textContent='Abre un regalo para empezar nuestra historia.';list.append(li);}
-    items.forEach(({i,gift})=>{const li=document.createElement('li'),button=document.createElement('button');button.type='button';button.textContent=`${gift.fecha||`Recuerdo ${i+1}`} · ${gift.lugar||'Un momento nuestro'} — ${gift.title}`;button.onclick=()=>{$('#timelineDialog').close();app.viewGift(i);};li.append(button);list.append(li);});
+    items.forEach(({i,gift})=>{const li=document.createElement('li'),button=document.createElement('button');button.type='button';button.textContent=`${memoryDate(gift,i)} · ${gift.lugar||'Un momento nuestro'} — ${gift.title}`;button.onclick=()=>{$('#timelineDialog').close();app.viewGift(i);};li.append(button);list.append(li);});
     $('#timelineDialog').showModal();
   };
 

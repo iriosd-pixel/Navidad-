@@ -13,11 +13,12 @@ Cada uno de los 20 objetos de `gifts` ahora tiene:
   "image": "assets/foto-01.webp",
   "tipoApertura": "normal", // normal, escarcha o mantener
   "fecha": "",            // Ejemplo: 2026-09-15
-  "lugar": ""             // Ejemplo: Nuestro primer paseo
+  "lugar": "",            // Ejemplo: Nuestro primer paseo
+  "fechaTexto": ""        // Opcional si la fecha exacta no se recuerda
 }
 ```
 
-Las fechas y lugares están vacíos hasta que escribas los reales. La línea del tiempo muestra el orden de los regalos cuando no hay fechas.
+Los recuerdos aportados ya tienen sus fechas conocidas; los demás no tienen una fecha inventada. La línea del tiempo muestra el orden de los regalos cuando no hay fecha y usa `fechaTexto` para indicar lo que falta por recordar.
 
 ```js
 "ornamentIcons": ["⭐", "❤️", "❄️", "🔔", "🎀"],

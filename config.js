@@ -77,139 +77,143 @@ window.NAVIDAD = {
   ],
   "gifts": [
     {
-      "title": "Mi lugar favorito",
-      "message": "No es una ciudad ni un rincón del mundo. Mi lugar favorito es ese instante en el que estoy contigo y todo lo demás puede esperar. Te amo, y qué bonito es poder decírtelo.",
+      "title": "Nuestro primer encuentro",
+      "message": "En 2023 nos encontramos por primera vez. No sabía todo lo que la vida tenía preparado para nosotros, pero hoy miro ese comienzo con una ternura inmensa: ahí empezó una historia que me cambió el corazón.",
       "image": "assets/foto-01.webp",
       "alt": "Una foto de nosotros juntos",
       "tipoApertura": "normal",
-      "fecha": "",
+      "fecha": "2023",
       "lugar": ""
     },
     {
-      "title": "Tu sonrisa, mi Navidad",
-      "message": "Si pudiera guardar un sonido en una cajita, sería tu risa. La abriría en los días grises para recordar que la felicidad también tiene tu voz.",
+      "title": "Nuestra primera cita",
+      "message": "Febrero de 2023 guarda nuestra primera cita. Me gusta pensar en aquellos nervios, en la ilusión de estar contigo y en todo lo bonito que todavía nos esperaba.",
       "image": "assets/foto-02.webp",
       "alt": "Recuerdo nuestro en el regalo 2",
       "tipoApertura": "escarcha",
-      "fecha": "",
+      "fecha": "2023-02",
       "lugar": ""
     },
     {
-      "title": "Un abrazo pendiente",
-      "message": "Dentro de este regalo hay un abrazo de esos que duran un poquito más. Uno que te diga, sin palabras: aquí estoy, te quiero y me hace feliz tenerte en mi vida.",
+      "title": "La primera foto juntos",
+      "message": "El 1 de junio de 2023 compartimos uno de esos momentos en que nos quedamos parados y nos tomaron nuestra primera foto juntos, de espaldas. Yo ya sabía lo que sentía por ti, aunque quizá todavía no encontraba cómo decirlo.",
       "image": "assets/foto-03.webp",
       "alt": "Nuestras manos tomadas, un recuerdo especial",
       "tipoApertura": "mantener",
-      "fecha": "",
+      "fecha": "2023-06-01",
       "lugar": ""
     },
     {
-      "title": "La suerte de encontrarte",
-      "message": "Entre tantas personas y tantos caminos, la vida me permitió conocerte. Y desde entonces hay una parte de mi alegría que lleva tu nombre.",
+      "title": "El día que nos hicimos amigos",
+      "message": "El 28 de octubre de 2023 nos hicimos amigos. Esa palabra parecía pequeña para todo lo que llegaríamos a significar el uno para el otro. Gracias por cada conversación que nos fue acercando.",
       "image": "assets/foto-04.webp",
       "alt": "Recuerdo nuestro en el regalo 4",
       "tipoApertura": "normal",
-      "fecha": "",
+      "fecha": "2023-10-28",
       "lugar": ""
     },
     {
-      "title": "Nuestra pequeña aventura",
-      "message": "Quiero compartir contigo los días especiales y los días normales: una caminata, una canción, una conversación sin prisa. Porque contigo lo cotidiano también se vuelve extraordinario.",
+      "title": "Nuestro último receso juntos",
+      "message": "El 5 de enero de 2024 llegó nuestro último receso juntos. Me agradeciste los recesos que compartimos, y guardé esas palabras con cariño. Hasta los minutos más sencillos contigo se volvieron recuerdos que quiero conservar.",
       "image": "assets/foto-05.webp",
       "alt": "Recuerdo nuestro en el regalo 5",
       "tipoApertura": "escarcha",
-      "fecha": "",
-      "lugar": ""
+      "fecha": "2024-01-05",
+      "lugar": "En el colegio"
     },
     {
-      "title": "Eres mi calma",
-      "message": "Cuando el mundo va demasiado rápido, pensar en ti me devuelve la calma. Ojalá mi amor también sea para ti un lugar donde puedas descansar y sentirte querida.",
+      "title": "Una pregunta que me hizo soñar",
+      "message": "El 30 de agosto de 2024 me pediste matrimonio. Todavía recuerdo la emoción de escucharte hablar de un futuro juntos. Esa pregunta se quedó brillando entre nuestros recuerdos más especiales.",
       "image": "assets/foto-06.webp",
       "alt": "Recuerdo nuestro en el regalo 6",
       "tipoApertura": "mantener",
-      "fecha": "",
+      "fecha": "2024-08-30",
       "lugar": ""
     },
     {
-      "title": "Todo lo bonito",
-      "message": "Me gusta tu forma de mirar, tu forma de reír y esa manera tan tuya de iluminar lo que te rodea. No tienes que hacer nada extraordinario para ser extraordinaria para mí.",
+      "title": "Nuestro primer beso",
+      "message": "El 2 de septiembre de 2024 nos hicimos novios y llegó nuestro primer beso. Desde entonces, esta historia tuvo una forma nueva de llamarse: nosotros. Qué bonito fue encontrarnos así.",
       "image": "assets/foto-07.webp",
       "alt": "Recuerdo nuestro en el regalo 7",
       "tipoApertura": "normal",
-      "fecha": "",
+      "fecha": "2024-09-02",
       "lugar": ""
     },
     {
-      "title": "Un deseo para ti",
-      "message": "Esta Navidad deseo que te pasen cosas bonitas. Que encuentres motivos para sonreír, fuerzas para tus sueños y personas que te cuiden con la ternura que mereces.",
+      "title": "Nuestra primera Navidad como novios",
+      "message": "En diciembre de 2024 compartimos nuestra primera Navidad como novios. Pasábamos los días juntos y hasta te hice pasar un poquito de vergüenza en el colegio, jdkdk. Hoy lo recuerdo sonriendo, porque esa Navidad fue muy nuestra.",
       "image": "assets/foto-08.webp",
       "alt": "Recuerdo nuestro en el regalo 8",
       "tipoApertura": "escarcha",
-      "fecha": "",
-      "lugar": ""
+      "fecha": "2024-12",
+      "lugar": "En el colegio"
     },
     {
-      "title": "Las cosas sencillas",
-      "message": "A veces la felicidad cabe en cosas pequeñas: un mensaje tuyo, una mirada, un ratito juntos. Gracias por llenar de significado esos detalles que para mí lo son todo.",
+      "title": "El primer mensaje de tu mamá",
+      "message": "El 26 de octubre de 2025 tu mamá me escribió por primera vez. Fue uno de esos detalles que se quedan en la memoria, porque sentí que nuestra historia también iba encontrando un lugar en el mundo que nos rodea.",
       "image": "assets/foto-09.webp",
       "alt": "Recuerdo nuestro en el regalo 9",
       "tipoApertura": "mantener",
-      "fecha": "",
+      "fecha": "2025-10-26",
       "lugar": ""
     },
     {
-      "title": "Contigo, siempre",
-      "message": "No sé cuántas aventuras nos guarda el futuro. Sí sé que me ilusiona descubrirlas contigo, despacito, con cariño y con muchas ganas de cuidarnos.",
+      "title": "Un San Valentín lleno de detalles",
+      "message": "El 14 de febrero de 2026 llegaste con tantos regalos y detalles para mí. Más que lo que había en ellos, recuerdo el cariño con que me hiciste sentir querida y especial.",
       "image": "assets/foto-10.webp",
       "alt": "Recuerdo nuestro en el regalo 10",
       "tipoApertura": "normal",
-      "fecha": "",
+      "fecha": "2026-02-14",
       "lugar": ""
     },
     {
-      "title": "Mi mejor regalo",
-      "message": "Podría llenar este árbol de regalos y aun así ninguno se parecería a la alegría que me das tú. Tenerte en mi vida es algo que agradezco de corazón.",
+      "title": "Volver a encontrarnos",
+      "message": "El 12 de noviembre de 2026 nos encontramos después de meses. Volverte a ver hizo que la espera pesara un poco menos y que un abrazo dijera todo aquello que habíamos guardado.",
       "image": "assets/foto-11.webp",
       "alt": "Un beso lleno de cariño",
       "tipoApertura": "escarcha",
-      "fecha": "",
+      "fecha": "2026-11-12",
       "lugar": ""
     },
     {
-      "title": "Que nunca te falte alegría",
-      "message": "Que nunca te falten las ganas de cantar, las risas inesperadas y los abrazos sinceros. Me encanta verte feliz, y quiero acompañarte también cuando el día no sea tan fácil.",
+      "title": "La cajita de juguete",
+      "message": "Todavía me acuerdo de aquella cajita de juguete. Yo le hacía berrinche a Shirley por ella y tú terminaste comprándomela. Me hiciste reír y sentir que escuchabas hasta mis caprichos más pequeños.",
       "image": "assets/foto-12.webp",
       "alt": "Recuerdo nuestro en el regalo 12",
       "tipoApertura": "mantener",
       "fecha": "",
-      "lugar": ""
+      "lugar": "",
+      "fechaTexto": "Fecha por recordar"
     },
     {
-      "title": "Un futuro lleno de luz",
-      "message": "Deseo que tus sueños encuentren su camino. Que confíes en todo lo que puedes construir. Yo quiero celebrar tus logros contigo, incluso los pequeños que solo tú conoces.",
+      "title": "Mi muñeca de Frozen",
+      "message": "No recuerdo el mes exacto, pero sí cómo me sentí cuando me diste mi muñeca de Frozen y tantos dulces: como una niña chiquita, feliz e ilusionada. Incluso me acuerdo de cuando me dabas la mano y la quitabas al segundo, jummm.",
       "image": "assets/regalo-13.svg",
       "alt": "Un árbol dentro de una bola de nieve",
       "tipoApertura": "normal",
       "fecha": "",
-      "lugar": ""
+      "lugar": "",
+      "fechaTexto": "Fecha por recordar"
     },
     {
-      "title": "Tu manera de ser",
-      "message": "Te amo en tus días brillantes y en los días en los que no te sientes tanto. No tienes que ser perfecta: me enamora la persona real que eres.",
+      "title": "Los libros y tu carta",
+      "message": "Cuando me diste Culpa nuestra, y después Culpa mía, Culpa tuya y Culpa vuestra, también llegó aquella carta. Guardo con muchísimo cariño tus palabras y el tiempo que pusiste en cada detalle.",
       "image": "assets/regalo-14.svg",
       "alt": "Dos guantes y un corazón de invierno",
       "tipoApertura": "escarcha",
       "fecha": "",
-      "lugar": ""
+      "lugar": "",
+      "fechaTexto": "Fecha por recordar"
     },
     {
-      "title": "Mi pensamiento favorito",
-      "message": "Entre todas las cosas que pienso durante el día, hay una que siempre me roba una sonrisa: tú. A veces basta con recordarte para que todo se sienta un poco mejor.",
+      "title": "Un noviembre de confianza",
+      "message": "Hay un momento de noviembre cuyo año prefiero dejar sin inventar. Fue un instante muy íntimo en el que nos mostramos tal como somos, con confianza y sin máscaras. Lo guardo como parte de nuestra historia.",
       "image": "assets/regalo-15.svg",
       "alt": "Dos personas contemplando montañas nevadas",
       "tipoApertura": "mantener",
       "fecha": "",
-      "lugar": ""
+      "lugar": "",
+      "fechaTexto": "Noviembre, año por confirmar"
     },
     {
       "title": "Donde estés tú",
