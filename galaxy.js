@@ -20,20 +20,24 @@
     image: gift.galaxyPhoto || (/\.(webp|jpe?g|png|avif)(\?|$)/i.test(gift.image || '') ? gift.image : images[index % images.length] || gift.image)
   }));
   const count = Math.max(0, Math.min(12, Number(settings.echoCount) || 0));
-  const orbit = entries.concat(innerWidth < 700 ? [] : entries.slice(0, count));
+  const orbit = entries.concat(entries.slice(0, count));
   let reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('reduced-motion');
-  let width = 1, height = 1, ratio = 1, radius = 1, yaw = .2, tilt = .34, zoom = 1;
+  let width = 1, height = 1, ratio = 1, radius = 1, yaw = .2, targetYaw = .2, tilt = .34, targetTilt = .34, zoom = 1, targetZoom = 1;
   let frame = 0, lastFrame = 0, generation = 0, dragging = false, pointerX = 0, pointerY = 0, selectedButton = null, phraseTimer = 0;
+  const pointers = new Map();
+  let pinchDistance = 0, nextMeteor = 0, meteor = null;
   let seed = 5749;
   const random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
   const dust = [];
   const heart = [];
-  const pointsCount = innerWidth < 700 ? 1000 : 2300;
+  // Canvas 2D: cap mobile work rather than attempting 20,000 animated arcs per frame.
+  const pointsCount = innerWidth < 700 ? 5200 : 16000;
   for (let i = 0; i < pointsCount; i++) {
-    const r = .08 + Math.sqrt(random()) * .92;
+    const r = .035 + Math.sqrt(random()) * .965;
     const arm = i % 4;
-    const angle = arm * Math.PI / 2 + r * 5.3 + (random() - .5) * (.2 + r * .5);
-    dust.push({x: Math.cos(angle) * r, z: Math.sin(angle) * r, y: (random() - .5) * .075, size: .55 + random() * 1.8, color: ['#eab7e1','#f7d9af','#fff4ed','#b5a5eb','#d67eb5'][i % 5], phase: random() * 6.28});
+    const angle = arm * Math.PI / 2 + r * 6.8 + (random() - .5) * (.12 + r * .36);
+    const color = r < .27 ? ['#fff7de','#ffe6ab','#fffaf3'][i%3] : r < .63 ? ['#f0c2dc','#eac5ea','#f5dfc2'][i%3] : ['#bd8bd4','#a2a3e0','#e7a2d7'][i%3];
+    dust.push({x: Math.cos(angle) * r, z: Math.sin(angle) * r, y: (random() - .5) * .045, size: .28 + random() * .58, color});
   }
   for (let i = 0; i < (innerWidth < 700 ? 360 : 700); i++) {
     const t = random() * Math.PI * 2;
@@ -42,7 +46,7 @@
     const inner = random() < .32 ? .5 + random() * .45 : 1;
     heart.push({x: x * inner + (random()-.5)*.035, y: y * inner + (random()-.5)*.035, z: (random()-.5)*.13, size: .7 + random()*1.5, color: i % 3 ? '#f492dc' : '#b57cf1', phase: random()*6.28});
   }
-  const farStars = Array.from({length: 85}, () => ({x: random(), y: random(), r: .3 + random()*1.2, phase: random()*6.28}));
+  const farStars = Array.from({length: 170}, () => ({x: random(), y: random(), r: .25 + random()*.85, phase: random()*6.28}));
   const buttons = orbit.map((entry, i) => {
     const button = document.createElement('button');
     const img = document.createElement('img');
@@ -61,6 +65,14 @@
     span.textContent = text;
     layer.append(span);
     return span;
+  });
+  const positions = orbit.map((_, i) => {
+    const echo = i >= entries.length;
+    const rank = Math.floor(i / 4), arm = i % 4;
+    const r = echo ? .72 + ((rank % 4) / 4) * .38 : .32 + ((rank + .5) / Math.ceil(entries.length / 4)) * .72;
+    return {x: Math.cos(arm*Math.PI/2 + r*6.8)*r,
+      z: Math.sin(arm*Math.PI/2 + r*6.8)*r,
+      y: (echo ? .75 : .55) * Math.sin(i*2.399963229728653)};
   });
   function dateLabel(gift) {
     if (gift.fechaTexto) return gift.fechaTexto;
@@ -87,30 +99,33 @@
     ratio = Math.min(devicePixelRatio || 1, width < 700 ? 1.25 : 1.6);
     canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    radius = Math.min(width * (width < 700 ? .4 : .52), height * .38);
+    radius = Math.min(width * (width < 700 ? .57 : .5), height * .43);
     draw(performance.now());
   }
   function project(x, z, y = 0) {
     const a = x * Math.cos(yaw) - z * Math.sin(yaw);
     const b = x * Math.sin(yaw) + z * Math.cos(yaw);
     const depth = 2.8 / (2.8 + b * .36);
-    return {x: width*.5 + a*radius*zoom*depth, y: height*.53 + (b*tilt + y)*radius*zoom*depth, depth, b};
+    return {x: width*.5 + a*radius*zoom*depth, y: height*.55 + (b*tilt + y)*radius*zoom*depth, depth, b};
   }
   function draw(time) {
     if (world.hidden) return;
     ctx.clearRect(0,0,width,height);
+    const cx = width*.5, cy = height*.55;
+    const nebula = ctx.createRadialGradient(cx,cy,radius*.12,cx,cy,radius*1.6);
+    nebula.addColorStop(0,'#c578af23');nebula.addColorStop(.5,'#6e3b9b19');nebula.addColorStop(1,'#1b255a00');
+    ctx.fillStyle=nebula;ctx.fillRect(0,0,width,height);
     for (const star of farStars) {
       ctx.globalAlpha = reduced ? .42 : .27 + .2 * Math.sin(time*.001+star.phase)**2;
       ctx.fillStyle = '#e8dff7'; ctx.beginPath(); ctx.arc(star.x*width,star.y*height,star.r,0,Math.PI*2); ctx.fill();
     }
     ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha=.78;
     for (const p of dust) {
       const pos = project(p.x,p.z,p.y);
-      ctx.globalAlpha = reduced ? .65 : .47 + .35*Math.sin(time*.0014+p.phase)**2;
-      ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(pos.x,pos.y,p.size*pos.depth,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle=p.color;ctx.fillRect(pos.x,pos.y,Math.max(.5,p.size*pos.depth),Math.max(.5,p.size*pos.depth));
     }
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-    const cx = width*.5, cy = height*.53;
     const halo = ctx.createRadialGradient(cx,cy,0,cx,cy,radius*.2*zoom);
     halo.addColorStop(0,'#fff1ba');halo.addColorStop(.25,'#da8bcb9c');halo.addColorStop(1,'#da8bcb00');
     ctx.fillStyle=halo;ctx.fillRect(cx-radius*.22*zoom,cy-radius*.22*zoom,radius*.44*zoom,radius*.44*zoom);
@@ -130,37 +145,51 @@
       ctx.beginPath();ctx.arc(hx,hy,p.size,0,Math.PI*2);ctx.fill();
     }
     ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
-    orbit.forEach((entry,i) => {
-      const r=.37 + ((i*7)%17)/31;
-      const angle=(i%4)*Math.PI/2 + r*5.3 + Math.floor(i/4)*.3;
-      const lift=width < 700 ? Math.sin(i*1.37)*.45 : Math.sin(i*1.37)*.17;
-      const pos=project(Math.cos(angle)*r,Math.sin(angle)*r,lift);
-      const scale=(.78 + pos.depth*.22)*(i>=entries.length ? .75 : 1);
+    // Prioritize near photos. Hide an overlapping photo until rotation separates it.
+    const placed=[];
+    const candidates=positions.map((p,i)=>({i,pos:project(p.x,p.z,p.y)}))
+      .sort((a,b)=>(a.i>=entries.length)-(b.i>=entries.length)||b.pos.b-a.pos.b);
+    for (const {i,pos} of candidates) {
       const button=buttons[i];
-      button.hidden=width < 700 && pos.b < -.12;
+      const size=width<700?44:60;
+      const inBounds=pos.x>size/2+7&&pos.x<width-size/2-7&&pos.y>Math.max(150,height*.19)&&pos.y<height-(width<700?155:105);
+      const nearHeart=Math.abs(pos.x-cx)<Math.min(76,width*.19)&&Math.abs(pos.y-heartY)<Math.min(73,height*.1);
+      const overlap=placed.some(p=>Math.hypot(pos.x-p.x,pos.y-p.y)<(width<700?55:74));
+      button.hidden=!inBounds||nearHeart||overlap;
+      if(button.hidden)continue;
+      placed.push(pos);
       button.style.left=pos.x+'px';button.style.top=pos.y+'px';
-      button.style.transform='translate(-50%,-50%) scale('+scale+')';
-      button.style.opacity=String(pos.b < -.25 ? .68 : 1);
       button.style.zIndex=String(Math.round(10+pos.b*10));
-    });
+    }
     labels.forEach((label,i) => {
       const angle=i*Math.PI/2 + .4;
-      const pos=project(Math.cos(angle)*.84,Math.sin(angle)*.84,width < 700 ? (i%2 ? -.72 : .72) : (i%2 ? -.28 : .28));
-      label.hidden=width < 700 && i > 1;
+      const pos=project(Math.cos(angle)*.9,Math.sin(angle)*.9,width < 700 ? (i%2 ? -.95 : .95) : (i%2 ? -.7 : .7));
+      label.hidden=(width<700&&i>1)||pos.y<135||pos.y>height-125||placed.some(p=>Math.abs(p.x-pos.x)<90&&Math.abs(p.y-pos.y)<42);
       label.style.left=pos.x+'px';label.style.top=pos.y+'px';
     });
+    if(meteor){
+      const elapsed=(time-meteor.start)/1000;
+      if(elapsed>1.1)meteor=null;
+      else{const x=meteor.x+elapsed*width*.5,y=meteor.y+elapsed*height*.23;
+        const trail=ctx.createLinearGradient(x-90,y-42,x,y);
+        trail.addColorStop(0,'#fff0bd00');trail.addColorStop(1,'#fff4d9');
+        ctx.globalAlpha=1-elapsed/1.1;ctx.strokeStyle=trail;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-90,y-42);ctx.lineTo(x,y);ctx.stroke();ctx.globalAlpha=1;
+      }
+    }
   }
   function animate(time) {
     if (!dialog.open || world.hidden || reduced) return;
     if (memoryDialog.open) { frame=requestAnimationFrame(animate); lastFrame=time; return; }
     if (time-lastFrame >= 32) {
       const dt=Math.min(50,time-lastFrame || 16);lastFrame=time;
-      if (!dragging && !memoryDialog.open) yaw += dt*.000075;
+      if(!dragging)targetYaw+=dt*.000055;
+      yaw+=(targetYaw-yaw)*.16;tilt+=(targetTilt-tilt)*.16;zoom+=(targetZoom-zoom)*.16;
+      if(time>nextMeteor){meteor={x:width*(.05+random()*.5),y:height*(.16+random()*.25),start:time};nextMeteor=time+6500+random()*8000;}
       draw(time);
     }
     frame=requestAnimationFrame(animate);
   }
-  function startAnimation() {cancelAnimationFrame(frame);lastFrame=0;draw(performance.now());if(!reduced)frame=requestAnimationFrame(animate);}
+  function startAnimation() {cancelAnimationFrame(frame);lastFrame=0;nextMeteor=performance.now()+2300;draw(performance.now());if(!reduced)frame=requestAnimationFrame(animate);}
   function open() {
     if (window.NAVIDAD_GATE?.locked || dialog.open) return;
     generation++; portal.hidden=false;world.hidden=true;portal.classList.remove('departing');
@@ -199,15 +228,16 @@
   $('#galaxyMemoryClose').addEventListener('click',()=>memoryDialog.close());
   $('#galaxyMemoryDone').addEventListener('click',()=>memoryDialog.close());
   memoryDialog.addEventListener('close',()=>{if(selectedButton?.hidden)canvas.focus({preventScroll:true});else selectedButton?.focus({preventScroll:true});});
-  canvas.addEventListener('pointerdown',e=>{dragging=true;pointerX=e.clientX;pointerY=e.clientY;canvas.setPointerCapture(e.pointerId);});
-  canvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-pointerX,dy=e.clientY-pointerY;yaw+=dx*.008;tilt=Math.max(.18,Math.min(.72,tilt+dy*.003));pointerX=e.clientX;pointerY=e.clientY;if(reduced)draw(performance.now());});
-  ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,()=>{dragging=false;}));
-  canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.65,Math.min(1.55,zoom-e.deltaY*.001));if(reduced)draw(performance.now());},{passive:false});
-  canvas.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();if(e.key==='ArrowLeft')yaw-=.2;if(e.key==='ArrowRight')yaw+=.2;if(e.key==='ArrowUp')tilt=Math.max(.18,tilt-.06);if(e.key==='ArrowDown')tilt=Math.min(.72,tilt+.06);draw(performance.now());});
-  $('#galaxyZoomIn').addEventListener('click',()=>{zoom=Math.min(1.55,zoom+.13);draw(performance.now());});
-  $('#galaxyZoomOut').addEventListener('click',()=>{zoom=Math.max(.65,zoom-.13);draw(performance.now());});
+  const clampZoom=value=>Math.max(.42,Math.min(2.8,value));
+  canvas.addEventListener('pointerdown',e=>{pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});dragging=true;pointerX=e.clientX;pointerY=e.clientY;canvas.setPointerCapture(e.pointerId);if(pointers.size===2){const [a,b]=[...pointers.values()];pinchDistance=Math.hypot(a.x-b.x,a.y-b.y);}});
+  canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pointers.size===2){const [a,b]=[...pointers.values()],distance=Math.hypot(a.x-b.x,a.y-b.y);if(pinchDistance>0)targetZoom=clampZoom(targetZoom*distance/pinchDistance);pinchDistance=distance;}else{targetYaw+=(e.clientX-pointerX)*.008;targetTilt=Math.max(.18,Math.min(.72,targetTilt+(e.clientY-pointerY)*.003));pointerX=e.clientX;pointerY=e.clientY;}if(reduced){yaw=targetYaw;tilt=targetTilt;zoom=targetZoom;draw(performance.now());}});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,e=>{pointers.delete(e.pointerId);dragging=pointers.size>0;pinchDistance=0;if(dragging){const p=[...pointers.values()][0];pointerX=p.x;pointerY=p.y;}}));
+  canvas.addEventListener('wheel',e=>{e.preventDefault();targetZoom=clampZoom(targetZoom*Math.exp(-e.deltaY*.001));if(reduced){zoom=targetZoom;draw(performance.now());}},{passive:false});
+  canvas.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();if(e.key==='ArrowLeft')targetYaw-=.2;if(e.key==='ArrowRight')targetYaw+=.2;if(e.key==='ArrowUp')targetTilt=Math.max(.18,targetTilt-.06);if(e.key==='ArrowDown')targetTilt=Math.min(.72,targetTilt+.06);yaw=targetYaw;tilt=targetTilt;draw(performance.now());});
+  $('#galaxyZoomIn').addEventListener('click',()=>{targetZoom=clampZoom(targetZoom*1.25);if(reduced){zoom=targetZoom;draw(performance.now());}});
+  $('#galaxyZoomOut').addEventListener('click',()=>{targetZoom=clampZoom(targetZoom/1.25);if(reduced){zoom=targetZoom;draw(performance.now());}});
   addEventListener('resize',resize);
-  addEventListener('navidad:motion-change',event=>{reduced=event.detail.reduced;clearInterval(phraseTimer);if(reduced){cancelAnimationFrame(frame);draw(performance.now());}else if(dialog.open&&!world.hidden){startAnimation();}});
+  addEventListener('navidad:motion-change',event=>{reduced=event.detail.reduced;clearInterval(phraseTimer);if(reduced){cancelAnimationFrame(frame);meteor=null;yaw=targetYaw;tilt=targetTilt;zoom=targetZoom;draw(performance.now());}else if(dialog.open&&!world.hidden){startAnimation();}});
   const track=$('#galaxyTrack'),play=$('#galaxyPlay'),volume=$('#galaxyVolume');
   if (music) {
     music.tracks.forEach((item,i)=>track.add(new Option(item.name,String(i))));
