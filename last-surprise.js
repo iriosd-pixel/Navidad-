@@ -11,6 +11,11 @@
   const gift = document.querySelector('#lastSurpriseGift');
   const stage = document.querySelector('#lastSurpriseGiftStage');
   const reveal = document.querySelector('#lastSurpriseReveal');
+  const heart = document.querySelector('#lastSurpriseHeart');
+  const heartGrid = document.querySelector('#lastHeartGrid');
+  const memories = (window.NAVIDAD?.gifts || []).slice(0, 20);
+  const photoIndices = memories.map((memory, index) => /\.(webp|png|jpe?g|avif)(\?|$)/i.test(memory.image || '') ? index : -1).filter(index => index >= 0);
+  if (!photoIndices.length) photoIndices.push(...memories.keys());
   const trackSelect = document.querySelector('#lastSurpriseTrack');
   const playButton = document.querySelector('#lastSurprisePlay');
   const volume = document.querySelector('#lastSurpriseVolume');
@@ -47,6 +52,72 @@
     document.querySelector('#lastSurpriseVolumeValue').value = volume.value + '%';
   }
   window.addEventListener('navidad:music-state', syncPlayer);
+
+  // Veinte recuerdos forman el corazón; algunas fotos se repiten en el borde.
+  const heartCells = [
+    [2,1],[3,1],[5,1],[6,1],
+    [1,2],[2,2],[3,2],[4,2],[5,2],[6,2],[7,2],
+    [1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3],
+    [2,4],[3,4],[4,4],[5,4],[6,4],
+    [3,5],[4,5],[5,5],[4,6]
+  ];
+  let memoryIndex = 0;
+  heartCells.forEach(([column, row], cellIndex) => {
+    const index = photoIndices[cellIndex % photoIndices.length];
+    const memory = memories[index];
+    if (!memory) return;
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'last-heart-tile';
+    tile.style.gridColumn = String(column);
+    tile.style.gridRow = String(row);
+    tile.dataset.memory = String(index);
+    tile.setAttribute('aria-label', `Ver recuerdo ${index + 1}: ${memory.title}`);
+    const img = document.createElement('img');
+    img.src = memory.image;
+    img.alt = '';
+    img.loading = 'lazy';
+    tile.append(img);
+    tile.addEventListener('click', () => showMemory(index));
+    heartGrid.append(tile);
+  });
+  function showMemory(index) {
+    if (!memories.length) return;
+    memoryIndex = (index + memories.length) % memories.length;
+    const item = memories[memoryIndex];
+    const image = document.querySelector('#lastHeartImage');
+    image.src = item.image;
+    image.alt = item.alt || item.title;
+    document.querySelector('#lastHeartCount').textContent = `RECUERDO ${memoryIndex + 1} / ${memories.length}`;
+    document.querySelector('#lastHeartMemoryTitle').textContent = item.title;
+    document.querySelector('#lastHeartMessage').textContent = item.message;
+    heartGrid.querySelectorAll('button').forEach(tile => {
+      tile.setAttribute('aria-pressed', String(+tile.dataset.memory === memoryIndex));
+    });
+  }
+  showMemory(0);
+  document.querySelector('#showPhotoHeart').addEventListener('click', () => {
+    if (!available()) return;
+    cancelAnimationFrame(frame);
+    reveal.hidden = true;
+    heart.hidden = false;
+    showMemory(memoryIndex);
+    heart.scrollTop = 0;
+    heartGrid.querySelector('button')?.focus({preventScroll: true});
+  });
+  document.querySelector('#lastHeartPrev').addEventListener('click', () => showMemory(memoryIndex - 1));
+  document.querySelector('#lastHeartNext').addEventListener('click', () => showMemory(memoryIndex + 1));
+  document.querySelector('#lastHeartBack').addEventListener('click', () => {
+    heart.hidden = true;
+    reveal.hidden = false;
+    started = performance.now() - 3000;
+    resizeCanvas();
+    document.querySelector('#showPhotoHeart').focus();
+  });
+  document.querySelector('#lastHeartAlbum').addEventListener('click', () => {
+    dialog.close();
+    document.querySelector('#openAlbum').click();
+  });
 
   async function restartTrack(index) {
     try {
@@ -121,6 +192,7 @@
     gift.classList.remove('opening', 'opened');
     stage.hidden = false;
     reveal.hidden = true;
+    heart.hidden = true;
     populateTracks(); // Incluye cualquier audio propio cargado después de abrir la página.
     trackSelect.value = String(defaultIndex);
     syncPlayer();
