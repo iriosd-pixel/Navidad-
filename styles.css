@@ -245,7 +245,7 @@ body.christmas-locked input,body.christmas-locked textarea,body.christmas-locked
   .tree-gifts{top:58%;gap:11px 0}
   .gift-helper{top:97%;padding:0 20px}
   .final-unlock{margin-top:42px}
-  .music-panel{position:fixed;top:76px;left:8px;right:8px;width:auto;max-height:calc(100dvh - 96px);overflow:auto}
+  .music-panel{position:relative;top:auto;left:auto;right:auto;width:auto;max-height:65svh;margin:90px 8px 14px;overflow:auto}
 }
 @media(prefers-reduced-motion:reduce){.wish-meteor,.star-hold-indicator.holding,.hold-present.holding:after,.voucher-jar.shaken,.just-sealed .wax-seal{animation:none!important}}
 .reduced-motion .wish-meteor,.reduced-motion .star-hold-indicator.holding,.reduced-motion .hold-present.holding:after,.reduced-motion .voucher-jar.shaken,.reduced-motion .just-sealed .wax-seal{animation:none!important}

@@ -14,6 +14,23 @@
   };
   const closeButtons = document.querySelectorAll('dialog [data-close]');
   closeButtons.forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+  const dialogOpeners = new WeakMap();
+  document.addEventListener('click', event => {
+    const opener = event.target instanceof Element ? event.target.closest('button, a[href], input') : null;
+    if (!opener) return;
+    queueMicrotask(() => {
+      document.querySelectorAll('dialog[open]').forEach(dialog => {
+        if (!dialogOpeners.has(dialog)) dialogOpeners.set(dialog, opener);
+      });
+    });
+  }, true);
+  document.querySelectorAll('dialog').forEach(dialog => {
+    dialog.addEventListener('close', () => {
+      const opener = dialogOpeners.get(dialog);
+      dialogOpeners.delete(dialog);
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    });
+  });
 
   // La portada original conserva sus estrellas, nieve, regalos y contador.
   let touches = 0;
@@ -126,8 +143,22 @@
   window.addEventListener('navidad:unlocked', showFireworks);
   if (window.NAVIDAD_GATE && !window.NAVIDAD_GATE.locked) {
     $('#fireworksAgain').hidden = false;
-    if (window.NAVIDAD_GATE.justUnlocked && !sessionStorage.getItem('navidad-fireworks-seen')) showFireworks();
-    try { sessionStorage.setItem('navidad-fireworks-seen', '1'); } catch {}
+    let fireworksSeen = false;
+    let storageUnavailable = false;
+    try {
+      fireworksSeen = sessionStorage.getItem('navidad-fireworks-seen') === '1';
+    } catch (error) {
+      storageUnavailable = true;
+      console.warn('No se pudo leer el estado de los fuegos artificiales.', error);
+    }
+    if (window.NAVIDAD_GATE.justUnlocked && !fireworksSeen) showFireworks();
+    try {
+      sessionStorage.setItem('navidad-fireworks-seen', '1');
+    } catch (error) {
+      storageUnavailable = true;
+      console.warn('No se pudo guardar el estado de los fuegos artificiales.', error);
+    }
+    if (storageUnavailable) toast('La experiencia continúa, pero este navegador no puede guardar el estado de la sesión.');
   }
   $('#fireworksAgain').addEventListener('click', showFireworks);
 
