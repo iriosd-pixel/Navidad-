@@ -143,45 +143,115 @@
     canvas.width = Math.round(bounds.width * ratio);
     canvas.height = Math.round(bounds.height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    previousTime = 0;
+    lastPaint = 0;
     draw(performance.now());
   }
 
-  // Puntos reproducibles: espirales de luces en forma de abeto y una estrella.
-  const lights = Array.from({length: 630}, (_, i) => {
-    const height = (i * .61803398875) % 1;
-    const angle = i * 2.3999632297;
-    const radius = (1 - height) * Math.sqrt((i * .754877666) % 1);
-    return {height, angle, radius, hue: i % 17 === 0 ? '#e8818d' : i % 7 === 0 ? '#a9fff0' : '#f9dfa2', phase: (i * 1.733) % 6.283};
-  });
+  // Un abeto tridimensional completo: hojas por capas, guirnaldas y luces
+  // distribuidas alrededor del cono para que cada ángulo conserve volumen.
+  let seed = 871;
+  const random = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const treePoints = [];
+  let yaw = .34, tilt = .10, dragging = false, dragX = 0, dragY = 0, previousTime = 0, lastPaint = 0;
+  for (let i = 0; i < 1900; i++) {
+    const y = random(), angle = random() * Math.PI * 2;
+    const branch = .83 + .17 * (1 - (y * 9) % 1);
+    const radius = (1 - y) * .43 * branch * (.72 + random() * .28);
+    treePoints.push({x: Math.cos(angle) * radius, z: Math.sin(angle) * radius, y, kind: 'leaf', size: 1.5 + random() * 1.8, phase: random() * 6.28, color: random()});
+  }
+  for (let i = 0; i < 850; i++) {
+    const y = .025 + random() * .94, angle = random() * Math.PI * 2;
+    const radius = (1 - y) * (.39 + random() * .04);
+    treePoints.push({x: Math.cos(angle) * radius, z: Math.sin(angle) * radius, y, kind: 'light', size: 1.4 + random() * 1.9, phase: random() * 6.28, color: random()});
+  }
+  for (let i = 0; i < 310; i++) {
+    const y = i / 310, angle = y * Math.PI * 2 * 5.5;
+    const radius = (1 - y) * .445;
+    treePoints.push({x: Math.cos(angle) * radius, z: Math.sin(angle) * radius, y, kind: 'garland', size: 1.7, phase: 0, color: 0});
+  }
+  for (let i = 0; i < 75; i++) {
+    const y = .05 + random() * .83, angle = random() * Math.PI * 2;
+    const radius = (1 - y) * .45;
+    treePoints.push({x: Math.cos(angle) * radius, z: Math.sin(angle) * radius, y, kind: 'bauble', size: 3 + random() * 2, phase: 0, color: random()});
+  }
   function draw(time) {
     if (!context || reveal.hidden) return;
+    if (!reduced() && time - lastPaint < 30) { frame = requestAnimationFrame(draw); return; }
+    lastPaint = time;
     const width = canvas.clientWidth, height = canvas.clientHeight;
     if (!width || !height) return;
-    const cx = width * .5, top = height * .13, base = height * .83;
+    const cx = width * .5, base = height * .87;
+    const treeHeight = Math.min(height * .72, width * 1.12);
+    const progress = reduced() ? 1 : Math.min(1, (time - started) / 2400);
+    if (!reduced() && !dragging) yaw += Math.min(35, time - (previousTime || time)) * .00018;
+    previousTime = time;
     context.clearRect(0, 0, width, height);
-    const glow = context.createRadialGradient(cx, height * .51, 5, cx, height * .51, width * .48);
-    glow.addColorStop(0, '#397e7060'); glow.addColorStop(1, '#07152100');
+    const glow = context.createRadialGradient(cx, base - treeHeight * .48, 3, cx, base - treeHeight * .48, treeHeight * .65);
+    glow.addColorStop(0, '#42786236'); glow.addColorStop(1, '#07152100');
     context.fillStyle = glow; context.fillRect(0, 0, width, height);
-    context.fillStyle = '#f5eee5';
-    context.beginPath(); context.ellipse(cx, base + height * .028, width * .33, height * .042, 0, 0, Math.PI * 2); context.fill();
-    const revealAmount = reduced() ? 1 : Math.min(1, (time - started) / 2200);
-    context.globalCompositeOperation = 'lighter';
-    for (const light of lights) {
-      if (light.height < 1 - revealAmount) continue;
-      const ring = light.angle + (reduced() ? 0 : time * .00013);
-      const x = cx + Math.cos(ring) * light.radius * width * .38;
-      const y = base - light.height * (base - top) + Math.sin(ring) * light.radius * height * .024;
-      const alpha = reduced() ? .82 : .46 + .44 * (Math.sin(time * .003 + light.phase) + 1) / 2;
-      context.globalAlpha = alpha;
-      context.shadowBlur = 11; context.shadowColor = light.hue; context.fillStyle = light.hue;
-      context.beginPath(); context.arc(x, y, 1.1 + (light.phase % 2), 0, Math.PI * 2); context.fill();
+    context.fillStyle = '#a8c5be65';
+    context.beginPath(); context.ellipse(cx, base + 10, treeHeight * .39, 15, 0, 0, Math.PI * 2); context.fill();
+    context.fillStyle = '#67513d'; context.fillRect(cx - 6, base - 11, 12, 20);
+    const cos = Math.cos(yaw), sin = Math.sin(yaw), visible = [];
+    for (const point of treePoints) {
+      if (point.y > progress) continue;
+      const x = point.x * cos - point.z * sin;
+      const z = point.x * sin + point.z * cos;
+      const perspective = 3.2 / (3.2 + z);
+      visible.push({point, z, perspective, x: cx + x * treeHeight * perspective, y: base - point.y * treeHeight + z * treeHeight * (.15 + tilt)});
     }
-    context.globalAlpha = 1; context.shadowBlur = 23; context.shadowColor = '#ffdf9b';
-    context.fillStyle = '#ffe2a0'; context.font = `bold ${Math.max(28, width * .065)}px Georgia, serif`;
-    context.textAlign = 'center'; context.fillText('✦', cx, top + 7);
-    context.shadowBlur = 0; context.globalCompositeOperation = 'source-over';
+    visible.sort((a, b) => b.z - a.z);
+    for (const dot of visible) {
+      const {point} = dot, r = point.size * dot.perspective;
+      context.globalAlpha = 1;
+      context.shadowBlur = 0;
+      if (point.kind === 'leaf') {
+        context.fillStyle = point.color > .7 ? '#47926f' : point.color > .28 ? '#286249' : '#143d32';
+        context.globalAlpha = .72;
+        context.beginPath(); context.ellipse(dot.x, dot.y, r * .9, r * 1.8, -.38, 0, Math.PI * 2); context.fill();
+      } else if (point.kind === 'garland') {
+        context.fillStyle = '#e6bc79'; context.globalAlpha = .75;
+        context.beginPath(); context.arc(dot.x, dot.y, r, 0, Math.PI * 2); context.fill();
+      } else if (point.kind === 'bauble') {
+        context.fillStyle = point.color > .65 ? '#cf6975' : point.color > .3 ? '#e5c188' : '#9ed6cc';
+        context.shadowColor = context.fillStyle; context.shadowBlur = 6;
+        context.beginPath(); context.arc(dot.x, dot.y, r, 0, Math.PI * 2); context.fill();
+      } else {
+        const color = point.color > .9 ? '#e58699' : point.color > .74 ? '#b6eff0' : '#ffe1a4';
+        context.fillStyle = color; context.shadowColor = color; context.shadowBlur = 9;
+        context.globalAlpha = reduced() ? .9 : .65 + .35 * Math.sin(time * .002 + point.phase) ** 2;
+        context.beginPath(); context.arc(dot.x, dot.y, r, 0, Math.PI * 2); context.fill();
+      }
+    }
+    context.globalAlpha = 1; context.shadowColor = '#ffe5a9'; context.shadowBlur = 24;
+    context.fillStyle = '#ffe5aa'; context.textAlign = 'center';
+    context.font = `bold ${Math.max(28, treeHeight * .065)}px Georgia, serif`;
+    context.fillText('✦', cx, base - treeHeight + 8);
+    context.shadowBlur = 0;
     if (!reduced() && dialog.open) frame = requestAnimationFrame(draw);
   }
+  canvas.addEventListener('pointerdown', event => {
+    dragging = true; dragX = event.clientX; dragY = event.clientY;
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener('pointermove', event => {
+    if (!dragging) return;
+    yaw += (event.clientX - dragX) * .012;
+    tilt = Math.max(-.25, Math.min(.25, tilt + (event.clientY - dragY) * .002));
+    dragX = event.clientX; dragY = event.clientY;
+    if (reduced()) draw(performance.now());
+  });
+  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(name, () => { dragging = false; });
+  canvas.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === 'ArrowLeft') yaw -= .2;
+    if (event.key === 'ArrowRight') yaw += .2;
+    if (event.key === 'ArrowUp') tilt = Math.max(-.25, tilt - .05);
+    if (event.key === 'ArrowDown') tilt = Math.min(.25, tilt + .05);
+    if (reduced()) draw(performance.now());
+  });
 
   button.addEventListener('click', () => {
     if (!available()) return;
