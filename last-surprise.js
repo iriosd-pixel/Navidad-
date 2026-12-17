@@ -29,12 +29,16 @@
   document.querySelector('#lastSurprisePrompt').textContent = config.prompt || 'Ábrelo, es para ti ♡';
   document.querySelector('#lastSurpriseTitle').textContent = config.title || 'Otra luz para nuestra historia';
   document.querySelector('#lastSurpriseMessage').textContent = config.message || 'Feliz Navidad, mi amor.';
-  music.tracks.forEach((track, index) => {
-    const option = document.createElement('option');
-    option.value = String(index);
-    option.textContent = track.name;
-    trackSelect.append(option);
-  });
+  function populateTracks() {
+    trackSelect.replaceChildren();
+    music.tracks.forEach((track, index) => {
+      const option = document.createElement('option');
+      option.value = String(index);
+      option.textContent = track.name;
+      trackSelect.append(option);
+    });
+  }
+  populateTracks();
   trackSelect.value = String(defaultIndex);
 
   function syncPlayer() {
@@ -117,6 +121,7 @@
     gift.classList.remove('opening', 'opened');
     stage.hidden = false;
     reveal.hidden = true;
+    populateTracks(); // Incluye cualquier audio propio cargado después de abrir la página.
     trackSelect.value = String(defaultIndex);
     syncPlayer();
     dialog.showModal();
