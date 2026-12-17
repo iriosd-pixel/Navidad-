@@ -7,6 +7,7 @@
 | --- | --- |
 | Desde el primer regalo | `http://127.0.0.1:5500/index.html?vista-previa=1` |
 | El sendero de cinco regalos | `http://127.0.0.1:5500/index.html?vista-previa=1&etapa=camino` |
+| La galaxia de recuerdos después del sendero | `http://127.0.0.1:5500/index.html?vista-previa=1&etapa=galaxia` |
 | Los veinte regalos del árbol, aún cerrados | `http://127.0.0.1:5500/index.html?vista-previa=1&etapa=arbol` |
 | Dedicatoria, corazón de fotos y última sorpresa | `http://127.0.0.1:5500/index.html?vista-previa=1&etapa=final` |
 

@@ -321,3 +321,61 @@ body.christmas-locked input,body.christmas-locked textarea,body.christmas-locked
 #lastSurpriseCanvas:focus-visible{outline:2px solid #ffe2a0;outline-offset:-8px}
 .last-tree-hint{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#e1d7b6;font-size:12px;letter-spacing:.06em;text-shadow:0 2px 8px #000;pointer-events:none}
 @media(max-width:720px){.last-tree-hint{bottom:12px;font-size:10px}}
+/* La galaxia aparece entre el sendero y el gran árbol. */
+.galaxy-revisit{display:block;margin:18px auto 35px;min-height:48px}
+.galaxy-revisit[hidden]{display:none}
+.galaxy-dialog{position:fixed;inset:0;margin:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;overflow:hidden;background:#03030d;color:#f8e8f5}
+.galaxy-dialog::backdrop{background:#01020cf0}
+.galaxy-close{position:absolute!important;z-index:60;top:14px;right:14px;background:#1b1632eb!important}
+.galaxy-portal,.galaxy-world{position:relative;width:100%;height:100%;box-sizing:border-box}
+.galaxy-portal{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;background:radial-gradient(circle at 50% 48%,#6c31647c 0,#2816357c 30%,#070815 70%),#03030d;transition:opacity .8s,transform .8s}
+.galaxy-portal::before,.galaxy-portal::after{content:'✦ · ✧ · ✦ · ✧ · ✦';position:absolute;left:0;right:0;top:14%;color:#e8c6eb77;letter-spacing:1.5em;font-size:14px}
+.galaxy-portal::after{top:auto;bottom:14%}
+.galaxy-portal.departing{opacity:0;transform:scale(2.4)}
+.galaxy-portal-glow{font:90px Georgia,serif;color:#f3b2ec;text-shadow:0 0 36px #f06ed9,0 0 95px #b056e7;animation:galaxy-pulse 3s ease-in-out infinite}
+.galaxy-portal .eyebrow{color:#ebd3e8;margin:18px 0}
+.galaxy-portal h2{font:clamp(40px,6vw,82px)/1.08 Georgia,serif;color:#fff0e7;max-width:800px;margin:12px auto;text-shadow:0 0 35px #b46bb17f}
+.galaxy-portal p:not(.eyebrow){max-width:600px;line-height:1.7;color:#e8d5e6;font-size:clamp(14px,1.4vw,18px)}
+.galaxy-portal .gold-button{margin-top:24px;min-width:155px;min-height:52px;background:linear-gradient(110deg,#edabd7,#bf82e0);border-color:#f5d3f2;color:#1b1032;box-shadow:0 0 35px #dc83d380}
+.galaxy-portal-note{margin-top:22px;letter-spacing:.2em;font-size:10px;color:#ddc1df}
+.galaxy-world{background:radial-gradient(ellipse at 50% 52%,#2e153862 0,#120f2570 42%,#03030d 75%);animation:galaxy-arrive 1s ease both}
+#galaxyCanvas,.galaxy-photo-layer{position:absolute;inset:0;width:100%;height:100%}
+#galaxyCanvas{touch-action:none;cursor:grab}
+#galaxyCanvas:active{cursor:grabbing}
+#galaxyCanvas:focus-visible{outline:2px solid #e7b8e8;outline-offset:-5px}
+.galaxy-photo-layer{pointer-events:none}
+.galaxy-photo{position:absolute;pointer-events:auto;display:block;width:clamp(48px,5.8vw,74px);height:clamp(48px,5.8vw,74px);padding:3px;border:2px solid #f3c8ea;border-radius:50%;background:#251326;box-shadow:0 0 14px #f2aad6,0 0 27px #d073d588;cursor:pointer;transition:box-shadow .2s;touch-action:manipulation}
+.galaxy-photo[hidden]{display:none!important}
+.galaxy-photo:hover,.galaxy-photo:focus-visible{box-shadow:0 0 27px #fff3cd,0 0 40px #f899d9;outline:2px solid #fff0c8;outline-offset:2px}
+.galaxy-photo img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.galaxy-orbit-phrase{position:absolute;display:block;max-width:170px;transform:translate(-50%,-50%);color:#fad7ee;text-align:center;font:700 10px/1.4 Georgia,serif;letter-spacing:.12em;text-shadow:0 0 10px #f989da,0 0 24px #8a57bf;white-space:normal}
+.galaxy-orbit-phrase[hidden]{display:none!important}
+.galaxy-caption{position:absolute;z-index:25;top:clamp(24px,5vh,56px);left:50%;transform:translateX(-50%);width:min(80%,620px);text-align:center;pointer-events:none}
+.galaxy-caption .eyebrow{color:#f1c9e7}
+.galaxy-caption h2{font:clamp(29px,3.4vw,52px)/1.1 Georgia,serif;margin:8px 0;color:#fce7ee;text-shadow:0 0 23px #d671c7}
+.galaxy-caption p:last-child{font-size:12px;color:#e9d9e8}
+.galaxy-whisper{position:absolute;z-index:18;top:23%;left:0;right:0;text-align:center;pointer-events:none;font:700 clamp(11px,1.4vw,17px) Georgia,serif;letter-spacing:.19em;color:#ffb9e8;text-shadow:0 0 8px #e95cd5,0 0 24px #ec7bd2}
+.galaxy-controls{position:absolute;z-index:42;left:clamp(15px,3vw,38px);bottom:clamp(20px,4vh,46px);display:flex;align-items:flex-end;gap:8px}
+.galaxy-controls>button{width:48px;height:48px;border:1px solid #eac0df;border-radius:50%;background:#261b3ccc;color:#fff;font-size:25px}
+.galaxy-music{position:relative}
+.galaxy-music summary{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border:1px solid #eac0df;border-radius:24px;background:#261b3ccc;color:#fff;cursor:pointer;list-style:none}
+.galaxy-music summary::-webkit-details-marker{display:none}
+.galaxy-music>div{position:absolute;left:0;bottom:54px;width:min(280px,calc(100vw - 30px));padding:16px;border:1px solid #eac0df;border-radius:14px;background:#170e29f5;box-shadow:0 20px 50px #000a}
+.galaxy-music label{display:block;margin:8px 0 5px;font-size:12px;color:#f2dcf0}
+.galaxy-music select{width:100%;min-height:44px;padding:7px;border:1px solid #bd86bc;border-radius:7px;background:#0b1023;color:#fff}
+.galaxy-music button{width:100%;min-height:44px;margin:10px 0;border:1px solid #f0c9e6;border-radius:8px;background:#bd87be;color:#1d1026}
+.galaxy-music input{width:100%;min-height:44px;accent-color:#eab7e1}
+.galaxy-continue{position:absolute;z-index:40;right:clamp(16px,3vw,40px);bottom:clamp(20px,4vh,46px);min-height:48px}
+.galaxy-memory-dialog{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:24px;overflow:auto;border:1px solid #e6adcf;border-radius:17px;text-align:center;background:radial-gradient(circle at 50% 20%,#512945,#160d23 70%);color:#fff0f3;box-shadow:0 0 70px #ed8ad77a}
+.galaxy-memory-dialog::backdrop{background:#03030de8;backdrop-filter:blur(8px)}
+.galaxy-memory-photo{height:min(42dvh,340px);margin:8px 30px 20px;border:6px solid #f7ece8;border-radius:11px;background:#171021;box-shadow:0 0 30px #f1a8d399}
+.galaxy-memory-photo img{display:block;width:100%;height:100%;object-fit:contain}
+.galaxy-memory-dialog .eyebrow{color:#f0c2df}
+.galaxy-memory-dialog h2{font:clamp(28px,4vw,45px) Georgia,serif;margin:10px 0;color:#f9e5ec}
+.galaxy-memory-dialog p:not(.eyebrow){max-width:560px;margin:15px auto;line-height:1.65;color:#efdfeb}
+.galaxy-memory-dialog .outline-button{min-height:48px}
+@keyframes galaxy-pulse{50%{transform:scale(1.09);filter:brightness(1.3)}}
+@keyframes galaxy-arrive{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:scale(1)}}
+@media(max-width:700px){.galaxy-portal h2{font-size:clamp(38px,10vw,58px)}.galaxy-caption{top:58px;width:calc(100% - 55px)}.galaxy-caption h2{font-size:27px}.galaxy-caption p:last-child{font-size:10px}.galaxy-whisper{top:22%;font-size:10px}.galaxy-photo{width:48px;height:48px;border-width:1px}.galaxy-controls{left:12px;bottom:90px}.galaxy-controls>button{width:44px;height:44px}.galaxy-music summary{min-height:44px;padding:0 12px}.galaxy-continue{left:12px;right:12px;bottom:18px;width:calc(100% - 24px)}.galaxy-memory-dialog{padding:17px}.galaxy-memory-photo{height:min(39dvh,300px);margin:24px 9px 15px}}
+@media(prefers-reduced-motion:reduce){.galaxy-portal,.galaxy-world,.galaxy-portal-glow,.galaxy-photo{animation:none!important;transition:none!important}}
+.reduced-motion .galaxy-portal,.reduced-motion .galaxy-world,.reduced-motion .galaxy-portal-glow,.reduced-motion .galaxy-photo{animation:none!important;transition:none!important}

@@ -49,6 +49,13 @@ window.NAVIDAD = {
     "message": "Cuando parece que ya abrimos todos los regalos, todavía queda uno: seguir compartiendo canciones, sueños y Navidades contigo. Te amo.",
     "trackIndex": 5
   },
+  "galaxy": {
+    "portalTitle": "Lo hice pensando en ti",
+    "portalMessage": "Detrás de este último regalo hay un universo hecho con nuestros recuerdos. Toca iniciar y descubre cada estrella de nuestra historia.",
+    "title": "Nuestra galaxia de recuerdos",
+    "phrases": ["ERES MI UNIVERSO", "CONTIGO SIEMPRE", "TE AMO", "MI PERSONA FAVORITA"],
+    "echoCount": 8
+  },
   "path": [
     {
       "title": "Hay algo que quiero decirte…",
@@ -76,7 +83,7 @@ window.NAVIDAD = {
     },
     {
       "title": "Y al final del camino… tú",
-      "message": "Todas estas luces llevan al mismo lugar: lo mucho que te amo. Un poquito más adelante hay un árbol que guardó veinte sorpresas para ti. Vamos a descubrirlas juntos.",
+      "message": "Todas estas luces llevan al mismo lugar: lo mucho que te amo. Antes del árbol que guarda veinte sorpresas, preparé una galaxia con nuestros recuerdos. Vamos a descubrirla juntos.",
       "image": "assets/regalo-05.svg",
       "alt": "Dos personas contemplando montañas nevadas"
     }
