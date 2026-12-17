@@ -7,7 +7,7 @@ if errorlevel 1 (
  pause
  exit /b 1
 )
-git add index.html styles.css app.js music.js config.js christmas-gate.js assets audios enhancements.js README.md .nojekyll publicar.bat
+git add -- index.html styles.css app.js music.js config.js christmas-gate.js enhancements.js unlocked-extras.js last-surprise.js galaxy.js preview-local.js assets audios README.md NUEVAS_FUNCIONES.md VISTA_PREVIA_LOCAL.md .nojekyll publicar.bat
 if errorlevel 1 goto fallo
 git diff --cached --quiet
 if not errorlevel 1 (
