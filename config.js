@@ -43,6 +43,12 @@ window.NAVIDAD = {
   "signature": "Con todo mi amor, para ti ♡",
   "finalTitle": "Mi Navidad más bonita es contigo.",
   "finalMessage": "Que la vida nos regale muchos momentos para seguir eligiéndonos. Hoy, entre todas estas estrellas, mi deseo sigue siendo el mismo: verte feliz y compartir contigo todo este amor. Te amo. Feliz Navidad.",
+  "lastSurprise": {
+    "prompt": "Ábrelo, es para ti ♡",
+    "title": "Otra luz para nuestra historia",
+    "message": "Cuando parece que ya abrimos todos los regalos, todavía queda uno: seguir compartiendo canciones, sueños y Navidades contigo. Te amo.",
+    "trackIndex": 5
+  },
   "path": [
     {
       "title": "Hay algo que quiero decirte…",

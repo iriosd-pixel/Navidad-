@@ -249,3 +249,47 @@ body.christmas-locked input,body.christmas-locked textarea,body.christmas-locked
 }
 @media(prefers-reduced-motion:reduce){.wish-meteor,.star-hold-indicator.holding,.hold-present.holding:after,.voucher-jar.shaken,.just-sealed .wax-seal{animation:none!important}}
 .reduced-motion .wish-meteor,.reduced-motion .star-hold-indicator.holding,.reduced-motion .hold-present.holding:after,.reduced-motion .voucher-jar.shaken,.reduced-motion .just-sealed .wax-seal{animation:none!important}
+
+/* El último regalo aparece únicamente desde la dedicatoria final. */
+.last-surprise-dialog{width:min(1080px,calc(100% - 30px));height:min(760px,calc(100svh - 32px));max-height:calc(100svh - 32px);padding:0;border:1px solid #e8c78a88;border-radius:18px;background:#071520;color:#f7eddb;box-shadow:0 25px 100px #000c;overflow:auto;overscroll-behavior:contain}
+.last-surprise-dialog::backdrop{background:#01070ce8;backdrop-filter:blur(9px)}
+.last-surprise-dialog .dialog-close{position:fixed;right:max(20px,calc((100vw - 1080px)/2 + 15px));top:max(24px,calc((100svh - 760px)/2 + 15px));z-index:10;width:48px;height:48px;min-height:48px}
+.last-surprise-dialog [hidden]{display:none!important}
+.last-surprise-gift-stage,.last-surprise-reveal{min-height:100%;background:radial-gradient(circle at 50% 65%,#14433b99,transparent 45%),radial-gradient(circle at 75% 17%,#c5a66125,transparent 20%),#071520}
+.last-surprise-gift-stage{min-height: min(760px,calc(100svh - 32px));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding:70px 24px 40px;box-sizing:border-box}
+.last-surprise-gift-stage .eyebrow{color:#e2c989}
+.last-surprise-gift{position:relative;display:block;width:165px;height:175px;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 25px 24px #0009);animation:lastPresentFall 1.3s cubic-bezier(.19,.8,.2,1) both}
+.last-surprise-gift:focus-visible{outline:2px solid #ffe2a0;outline-offset:12px;border-radius:14px}
+.last-surprise-box{position:absolute;inset:38px 12px 4px;border:4px solid #e7ba78;border-radius:8px;background:linear-gradient(90deg,transparent 42%,#f2d4a0 43% 57%,transparent 58%),linear-gradient(150deg,#c84152,#7a2139);box-shadow:inset 0 0 25px #ffe4af33,0 0 30px #cc5d6477}
+.last-surprise-lid{position:absolute;top:29px;left:4px;right:4px;height:37px;border:4px solid #f0ce8d;border-radius:7px;background:linear-gradient(90deg,#9f3046 42%,#f6dfaf 43% 57%,#9f3046 58%);transform-origin:18% 85%;z-index:2}
+.last-surprise-bow{position:absolute;z-index:3;top:-15px;left:50%;transform:translateX(-50%);font-size:57px;color:#f9daa0;text-shadow:0 0 18px #f2d08a}
+.last-surprise-gift.opening{animation:lastPresentShake .7s ease-in-out both}
+.last-surprise-gift.opened .last-surprise-lid{transform:translate(-35px,-55px) rotate(-34deg)}
+.last-surprise-prompt{font:italic clamp(23px,4vw,38px) Georgia,serif;color:#f3dfae;text-shadow:0 0 20px #e9bf7977;animation:sceneIn 1s 1.1s both}
+.last-surprise-reveal{display:grid;grid-template-columns:54% 46%;align-items:center;min-height:min(760px,calc(100svh - 32px))}
+.last-surprise-art{position:relative;height:100%;min-height:540px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#13403877,transparent 52%)}
+#lastSurpriseCanvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.last-surprise-butterflies{position:absolute;inset:0;pointer-events:none}
+.last-surprise-butterflies span{position:absolute;display:block;width:28px;height:22px;filter:drop-shadow(0 0 8px #b3f7ee);animation:lastButterfly 3.5s ease-in-out infinite alternate}
+.last-surprise-butterflies span::before,.last-surprise-butterflies span::after{content:'';position:absolute;top:1px;width:15px;height:18px;border:2px solid #b5f3ec;border-radius:80% 20% 70% 20%;box-shadow:inset 0 0 8px #d4f7ef77}
+.last-surprise-butterflies span::before{left:0;transform:rotate(-26deg)}
+.last-surprise-butterflies span::after{right:0;transform:scaleX(-1) rotate(-26deg)}
+.last-surprise-butterflies span:nth-child(1){left:17%;top:28%}.last-surprise-butterflies span:nth-child(2){left:75%;top:20%;animation-delay:-1s}.last-surprise-butterflies span:nth-child(3){left:79%;top:58%;animation-delay:-2s}.last-surprise-butterflies span:nth-child(4){left:13%;top:66%;animation-delay:-.7s}
+.last-surprise-snow{position:absolute;left:0;right:0;bottom:-8px;height:65px;border-radius:50% 50% 0 0;background:linear-gradient(#f4f9f7,#c6dce0);box-shadow:0 -10px 35px #d4f7f955}
+.last-surprise-card{position:relative;margin:44px 40px 44px 0;padding:36px 30px;border:1px solid #debd7d88;border-radius:16px;background:linear-gradient(145deg,#0c2929f2,#081d24ef);box-shadow:inset 0 0 0 5px #d8b97412,0 20px 55px #0008;text-align:center;max-height:calc(100svh - 105px);overflow:auto}
+.last-surprise-card h2{font:clamp(28px,3.5vw,42px)/1.12 Georgia,serif;color:#f4dca6;margin:18px 0}
+.last-surprise-card>p:not(.eyebrow){font-size:14px;line-height:1.7;color:#d4e1d9}
+.last-surprise-player{display:flex;flex-direction:column;align-items:stretch;gap:11px;text-align:left;margin-top:22px;padding:20px;background:#f6e9c90d;border:1px solid #efdaaa44;border-radius:12px}
+.last-surprise-note{text-align:center;color:#f0d596;font-size:32px}
+.last-surprise-player label{color:#e8d2a2;font-size:12px}
+.last-surprise-player label output{float:right}
+.last-surprise-player select{width:100%;min-height:48px;border:1px solid #e4c88d77;border-radius:7px;padding:8px 10px;background:#081b21;color:#fff;font-size:16px}
+.last-surprise-player .gold-button{width:100%;min-height:48px;justify-content:center;font-size:12px}
+.last-surprise-player input[type=range]{width:100%;height:44px;accent-color:#e9c785}
+.final-actions #openLastSurprise{min-height:48px;justify-content:center}
+@keyframes lastPresentFall{from{opacity:0;transform:translateY(-45svh) rotate(-15deg)}70%{opacity:1;transform:translateY(12px) rotate(5deg)}to{transform:translateY(0) rotate(0)}}
+@keyframes lastPresentShake{20%,60%{transform:rotate(-12deg) scale(1.07)}40%,80%{transform:rotate(12deg) scale(1.07)}to{transform:scale(1.12)}}
+@keyframes lastButterfly{from{transform:translate(-10px,10px) rotate(-13deg);opacity:.6}to{transform:translate(14px,-12px) rotate(13deg);opacity:1}}
+@media(max-width:720px){.last-surprise-dialog{width:calc(100% - 16px);height:calc(100dvh - 16px);max-height:calc(100dvh - 16px)}.last-surprise-dialog .dialog-close{top:16px;right:16px}.last-surprise-gift-stage{min-height:calc(100dvh - 16px)}.last-surprise-reveal{display:flex;flex-direction:column;min-height:calc(100dvh - 16px);padding-bottom:24px}.last-surprise-art{width:100%;height:min(46svh,380px);min-height:260px;flex:none}.last-surprise-card{width:calc(100% - 32px);box-sizing:border-box;max-height:none;margin:14px 16px 0;padding:20px 16px}.last-surprise-card h2{font-size:28px;margin:10px 0}.last-surprise-card>p:not(.eyebrow){font-size:12px;margin:8px 0}.last-surprise-player{margin-top:12px;padding:13px;gap:8px}.last-surprise-note{display:none}}
+@media(prefers-reduced-motion:reduce){.last-surprise-gift,.last-surprise-gift.opening,.last-surprise-prompt,.last-surprise-butterflies span{animation:none!important}}
+.reduced-motion .last-surprise-gift,.reduced-motion .last-surprise-gift.opening,.reduced-motion .last-surprise-prompt,.reduced-motion .last-surprise-butterflies span{animation:none!important}
