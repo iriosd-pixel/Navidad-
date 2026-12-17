@@ -106,7 +106,7 @@
     ];
     const treeArt = '<svg aria-hidden="true" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg"><path d="M50 5 36 29h8L28 50h10L20 74h12L10 101h19l-7-12h56l-7-12h19L68 74h12L62 50h10L56 29h8L50 5Z" fill="currentColor"/><path d="M50 18 33 49h10L25 75h14L19 101h62L61 75h14L57 49h10L50 18Z" fill="#ffffff" opacity=".09"/><path d="M50 112v24" stroke="#725239" stroke-width="9"/><path d="M34 55q16 12 32 0M26 80q24 15 48 0M19 104q31 14 62 0" fill="none" stroke="#e1c58a" stroke-width="2.5" opacity=".8"/><g fill="#f3d48f"><circle cx="40" cy="48" r="2.5"/><circle cx="58" cy="64" r="2.5"/><circle cx="38" cy="79" r="2.5"/><circle cx="65" cy="91" r="2.5"/><circle cx="43" cy="102" r="2.5"/></g><path d="m50 0 2.8 6.1 6.6.7-4.9 4.5 1.3 6.5-5.8-3.3-5.8 3.3 1.3-6.5-4.9-4.5 6.6-.7Z" fill="#f5d992"/></svg>';
 
-    trees.forEach(tree => {
+    trees.forEach((tree, treeIndex) => {
       const element = document.createElement('span');
       element.className = `gate-tree ${tree.tone}`;
       element.style.left = `${tree.left}%`;
@@ -114,6 +114,12 @@
       element.style.height = `${tree.height}px`;
       element.style.setProperty('--tree-delay', `${tree.delay}s`);
       element.innerHTML = treeArt;
+      element.querySelectorAll('g circle').forEach((lamp, index) => {
+        lamp.classList.add('gate-lamp');
+        lamp.style.setProperty('--lamp-delay', `${(-treeIndex * .31 - index * .47).toFixed(2)}s`);
+        lamp.style.setProperty('--lamp-duration', `${(1.6 + (treeIndex + index) % 4 * .4).toFixed(2)}s`);
+        lamp.style.fill = ['#ffe4a5', '#f6a6ad', '#bce7e4'][index % 3];
+      });
       const present = document.createElement('button');
       present.type = 'button';
       present.className = 'gate-tree-gift';

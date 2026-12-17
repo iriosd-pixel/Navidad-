@@ -219,9 +219,11 @@
         context.beginPath(); context.arc(dot.x, dot.y, r, 0, Math.PI * 2); context.fill();
       } else {
         const color = point.color > .9 ? '#e58699' : point.color > .74 ? '#b6eff0' : '#ffe1a4';
-        context.fillStyle = color; context.shadowColor = color; context.shadowBlur = 9;
-        context.globalAlpha = reduced() ? .9 : .65 + .35 * Math.sin(time * .002 + point.phase) ** 2;
-        context.beginPath(); context.arc(dot.x, dot.y, r, 0, Math.PI * 2); context.fill();
+        context.fillStyle = color; context.shadowColor = color;
+        const blink = reduced() ? .84 : .14 + .86 * Math.pow(.5 + .5 * Math.sin(time * .0044 + point.phase), 3);
+        context.shadowBlur = reduced() ? 8 : 3 + 13 * blink;
+        context.globalAlpha = blink;
+        context.beginPath(); context.arc(dot.x, dot.y, r * (reduced() ? 1 : .76 + .4 * blink), 0, Math.PI * 2); context.fill();
       }
     }
     context.globalAlpha = 1; context.shadowColor = '#ffe5a9'; context.shadowBlur = 24;
