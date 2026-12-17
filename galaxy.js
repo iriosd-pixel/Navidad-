@@ -21,11 +21,12 @@
   }));
   const count = Math.max(0, Math.min(12, Number(settings.echoCount) || 0));
   const orbit = entries.concat(entries.slice(0, count));
+  const revealDuration = 8600;
   let reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('reduced-motion');
   let width = 1, height = 1, ratio = 1, radius = 1, yaw = .2, targetYaw = .2, tilt = .34, targetTilt = .34, zoom = 1, targetZoom = 1;
   let frame = 0, lastFrame = 0, generation = 0, dragging = false, pointerX = 0, pointerY = 0, selectedButton = null, phraseTimer = 0;
   const pointers = new Map();
-  let pinchDistance = 0, nextMeteor = 0, meteor = null;
+  let pinchDistance = 0, nextMeteor = 0, meteor = null, revealStart = -revealDuration;
   let seed = 5749;
   const random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
   const dust = [];
@@ -37,7 +38,7 @@
     const arm = i % 4;
     const angle = arm * Math.PI / 2 + r * 6.8 + (random() - .5) * (.12 + r * .36);
     const color = r < .27 ? ['#fff7de','#ffe6ab','#fffaf3'][i%3] : r < .63 ? ['#f0c2dc','#eac5ea','#f5dfc2'][i%3] : ['#bd8bd4','#a2a3e0','#e7a2d7'][i%3];
-    dust.push({x: Math.cos(angle) * r, z: Math.sin(angle) * r, y: (random() - .5) * .045, size: .28 + random() * .58, color});
+    dust.push({x: Math.cos(angle) * r, z: Math.sin(angle) * r, y: (random() - .5) * .045, r, size: .28 + random() * .58, color});
   }
   for (let i = 0; i < (innerWidth < 700 ? 360 : 700); i++) {
     const t = random() * Math.PI * 2;
@@ -50,10 +51,13 @@
   const buttons = orbit.map((entry, i) => {
     const button = document.createElement('button');
     const img = document.createElement('img');
+    const caption = document.createElement('span');
     button.type = 'button'; button.className = 'galaxy-photo';
+    if (i % 3 === 0) button.classList.add('planet-ring');
     button.setAttribute('aria-label', 'Abrir recuerdo ' + (entry.index + 1) + ': ' + entry.gift.title);
     img.src = entry.image; img.alt = ''; img.loading = 'lazy';
-    button.append(img);
+    caption.textContent = entry.gift.galaxyCaption || (settings.captions || [])[entry.index] || entry.gift.title;
+    button.append(img, caption);
     button.addEventListener('click', () => showMemory(entry, button));
     layer.append(button);
     return button;
@@ -66,6 +70,10 @@
     layer.append(span);
     return span;
   });
+  const skip = document.createElement('button');
+  skip.type = 'button';skip.className = 'galaxy-skip';skip.textContent = 'Ver recuerdos ahora ✦';
+  world.append(skip);
+  skip.addEventListener('click', () => {revealStart = performance.now()-revealDuration;draw(performance.now());});
   const positions = orbit.map((_, i) => {
     const echo = i >= entries.length;
     const rank = Math.floor(i / 4), arm = i % 4;
@@ -99,7 +107,7 @@
     ratio = Math.min(devicePixelRatio || 1, width < 700 ? 1.25 : 1.6);
     canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    radius = Math.min(width * (width < 700 ? .57 : .5), height * .43);
+    radius = Math.min(width * (width < 700 ? .59 : .6), height * (width < 700 ? .45 : .62));
     draw(performance.now());
   }
   function project(x, z, y = 0) {
@@ -110,6 +118,10 @@
   }
   function draw(time) {
     if (world.hidden) return;
+    const elapsed = reduced ? revealDuration : Math.max(0,time-revealStart);
+    const growth = Math.min(1,elapsed/3100);
+    skip.hidden = reduced || elapsed >= revealDuration;
+    $('#galaxyWhisper').hidden=elapsed<1500;
     ctx.clearRect(0,0,width,height);
     const cx = width*.5, cy = height*.55;
     const nebula = ctx.createRadialGradient(cx,cy,radius*.12,cx,cy,radius*1.6);
@@ -122,22 +134,26 @@
     ctx.globalCompositeOperation = 'lighter';
     ctx.globalAlpha=.78;
     for (const p of dust) {
+      if (p.r > growth) continue;
       const pos = project(p.x,p.z,p.y);
       ctx.fillStyle=p.color;ctx.fillRect(pos.x,pos.y,Math.max(.5,p.size*pos.depth),Math.max(.5,p.size*pos.depth));
     }
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-    const halo = ctx.createRadialGradient(cx,cy,0,cx,cy,radius*.2*zoom);
+    const coreScale = .2+.8*growth;
+    const halo = ctx.createRadialGradient(cx,cy,0,cx,cy,radius*.2*zoom*coreScale);
     halo.addColorStop(0,'#fff1ba');halo.addColorStop(.25,'#da8bcb9c');halo.addColorStop(1,'#da8bcb00');
-    ctx.fillStyle=halo;ctx.fillRect(cx-radius*.22*zoom,cy-radius*.22*zoom,radius*.44*zoom,radius*.44*zoom);
+    ctx.fillStyle=halo;ctx.fillRect(cx-radius*.22*zoom*coreScale,cy-radius*.22*zoom*coreScale,radius*.44*zoom*coreScale,radius*.44*zoom*coreScale);
     ctx.save();ctx.translate(cx,cy);ctx.scale(1,Math.max(.19,tilt));
     ctx.shadowColor='#f7c5df';ctx.shadowBlur=22;ctx.strokeStyle='#f6d9b7';ctx.lineWidth=5;
-    ctx.beginPath();ctx.ellipse(0,0,radius*.13*zoom,radius*.09*zoom,0,0,Math.PI*2);ctx.stroke();
-    ctx.shadowBlur=0;ctx.fillStyle='#03030b';ctx.beginPath();ctx.ellipse(0,0,radius*.075*zoom,radius*.052*zoom,0,0,Math.PI*2);ctx.fill();ctx.restore();
+    ctx.beginPath();ctx.ellipse(0,0,radius*.13*zoom*coreScale,radius*.09*zoom*coreScale,0,0,Math.PI*2);ctx.stroke();
+    ctx.shadowBlur=0;ctx.fillStyle='#03030b';ctx.beginPath();ctx.ellipse(0,0,radius*.075*zoom*coreScale,radius*.052*zoom*coreScale,0,0,Math.PI*2);ctx.fill();ctx.restore();
     const pulse = reduced ? 1 : 1 + Math.sin(time*.003)*.045;
-    const heartSize = Math.min(width*.22,height*.17)*pulse;
+    const heartArrival = Math.min(1,Math.max(0,(elapsed-850)/1450));
+    const heartSize = Math.min(width*.22,height*.17)*pulse*heartArrival;
     const heartY = cy - Math.min(height*.23,radius*.72);
     ctx.globalCompositeOperation='lighter';
     for (const p of heart) {
+      if (!heartArrival) break;
       ctx.globalAlpha=reduced ? .8 : .5+.4*Math.sin(time*.002+p.phase)**2;
       ctx.fillStyle=p.color;
       const hx=cx+p.x*heartSize+p.z*Math.sin(yaw)*heartSize*.3;
@@ -151,20 +167,23 @@
       .sort((a,b)=>(a.i>=entries.length)-(b.i>=entries.length)||b.pos.b-a.pos.b);
     for (const {i,pos} of candidates) {
       const button=buttons[i];
+      const arrival=Math.min(1,Math.max(0,(elapsed-2350-i*170)/620));
       const size=width<700?44:60;
       const inBounds=pos.x>size/2+7&&pos.x<width-size/2-7&&pos.y>Math.max(150,height*.19)&&pos.y<height-(width<700?155:105);
       const nearHeart=Math.abs(pos.x-cx)<Math.min(76,width*.19)&&Math.abs(pos.y-heartY)<Math.min(73,height*.1);
-      const overlap=placed.some(p=>Math.hypot(pos.x-p.x,pos.y-p.y)<(width<700?55:74));
-      button.hidden=!inBounds||nearHeart||overlap;
+      const overlap=placed.some(p=>Math.abs(pos.x-p.x)<(width<700?94:114)&&Math.abs(pos.y-p.y)<(width<700?85:100));
+      button.hidden=!arrival||!inBounds||nearHeart||overlap;
       if(button.hidden)continue;
       placed.push(pos);
       button.style.left=pos.x+'px';button.style.top=pos.y+'px';
+      button.style.opacity=String(arrival);
+      button.style.transform=`translate(-50%,-50%) scale(${.45+.55*arrival})`;
       button.style.zIndex=String(Math.round(10+pos.b*10));
     }
     labels.forEach((label,i) => {
       const angle=i*Math.PI/2 + .4;
       const pos=project(Math.cos(angle)*.9,Math.sin(angle)*.9,width < 700 ? (i%2 ? -.95 : .95) : (i%2 ? -.7 : .7));
-      label.hidden=(width<700&&i>1)||pos.y<135||pos.y>height-125||placed.some(p=>Math.abs(p.x-pos.x)<90&&Math.abs(p.y-pos.y)<42);
+      label.hidden=elapsed<revealDuration||pos.y<135||pos.y>height-125||placed.some(p=>Math.abs(p.x-pos.x)<90&&Math.abs(p.y-pos.y)<58);
       label.style.left=pos.x+'px';label.style.top=pos.y+'px';
     });
     if(meteor){
@@ -214,6 +233,7 @@
       if (current!==generation || !dialog.open) return;
       portal.hidden=true;world.hidden=false;
       $('#galaxyWhisper').textContent=phrases[0] || 'TE AMO';
+      revealStart=performance.now()-(reduced?revealDuration:0);
       resize();startAnimation();canvas.focus({preventScroll:true});
       clearInterval(phraseTimer);
       if (!reduced) {
@@ -237,7 +257,7 @@
   $('#galaxyZoomIn').addEventListener('click',()=>{targetZoom=clampZoom(targetZoom*1.25);if(reduced){zoom=targetZoom;draw(performance.now());}});
   $('#galaxyZoomOut').addEventListener('click',()=>{targetZoom=clampZoom(targetZoom/1.25);if(reduced){zoom=targetZoom;draw(performance.now());}});
   addEventListener('resize',resize);
-  addEventListener('navidad:motion-change',event=>{reduced=event.detail.reduced;clearInterval(phraseTimer);if(reduced){cancelAnimationFrame(frame);meteor=null;yaw=targetYaw;tilt=targetTilt;zoom=targetZoom;draw(performance.now());}else if(dialog.open&&!world.hidden){startAnimation();}});
+  addEventListener('navidad:motion-change',event=>{reduced=event.detail.reduced;clearInterval(phraseTimer);if(reduced){cancelAnimationFrame(frame);meteor=null;revealStart=performance.now()-revealDuration;yaw=targetYaw;tilt=targetTilt;zoom=targetZoom;draw(performance.now());}else if(dialog.open&&!world.hidden){startAnimation();}});
   const track=$('#galaxyTrack'),play=$('#galaxyPlay'),volume=$('#galaxyVolume');
   if (music) {
     music.tracks.forEach((item,i)=>track.add(new Option(item.name,String(i))));

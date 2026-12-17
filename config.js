@@ -54,6 +54,13 @@ window.NAVIDAD = {
     "portalMessage": "Detrás de este último regalo hay un universo hecho con nuestros recuerdos. Toca iniciar y descubre cada estrella de nuestra historia.",
     "title": "Nuestra galaxia de recuerdos",
     "phrases": ["ERES MI UNIVERSO", "CONTIGO SIEMPRE", "TE AMO", "MI PERSONA FAVORITA"],
+    "captions": [
+      "Aquel primer encuentro", "Nervios de nuestra cita", "Nuestra foto de espaldas", "Nació nuestra amistad",
+      "El último receso", "Una pregunta inmensa", "Nuestro primer beso", "Nuestra primera Navidad",
+      "El saludo de tu mamá", "Tus detalles de febrero", "Volver a encontrarnos", "Aquella cajita",
+      "Mi Frozen y tus dulces", "Los libros y tu carta", "Un momento de confianza", "Cerca de ti",
+      "Gracias por existir", "Mil motivos para sonreír", "Más Navidades juntos", "Siempre te elijo"
+    ],
     "echoCount": 8
   },
   "path": [
